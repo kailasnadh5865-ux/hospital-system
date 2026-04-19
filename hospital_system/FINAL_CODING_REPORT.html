@@ -1,0 +1,3253 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>FINAL CODING REPORT</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #fff; color: #333; }
+        .file-header { background: #003366; color: white; padding: 12px 20px; margin-top: 50px; page-break-before: always; border-radius: 5px; font-weight: bold; font-size: 1.2rem; }
+        pre { background: #f8f9fa; padding: 20px; border: 1px solid #ddd; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 13px; white-space: pre-wrap; margin: 0; }
+        .toc { background: #f1f5f9; padding: 25px; border-radius: 8px; margin-bottom: 30px; border-left: 5px solid #003366; }
+        .toc h3 { margin-top: 0; color: #003366; }
+        .toc a { display: block; margin: 8px 0; color: #444; text-decoration: none; font-size: 0.95rem; }
+        .toc a:hover { color: #A31E22; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>CODING - Hospital Management System</h1>
+    <div class="toc"><h3>Table of Contents</h3><a href='#C:_xampp_htdocs_hospital_system_css_style_css'>C:\xampp\htdocs\hospital_system\css\style.css</a>
+<a href='#C:_xampp_htdocs_hospital_system_js_script_js'>C:\xampp\htdocs\hospital_system\js\script.js</a>
+<a href='#C:_xampp_htdocs_hospital_system_admin_admins_php'>C:\xampp\htdocs\hospital_system\admin_admins.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_admin_appointments_php'>C:\xampp\htdocs\hospital_system\admin_appointments.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_admin_dashboard_php'>C:\xampp\htdocs\hospital_system\admin_dashboard.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_admin_doctors_php'>C:\xampp\htdocs\hospital_system\admin_doctors.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_admin_patients_php'>C:\xampp\htdocs\hospital_system\admin_patients.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_admin_reports_php'>C:\xampp\htdocs\hospital_system\admin_reports.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_appointment_php'>C:\xampp\htdocs\hospital_system\appointment.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_book_appointment_php'>C:\xampp\htdocs\hospital_system\book_appointment.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_db_connect_php'>C:\xampp\htdocs\hospital_system\db_connect.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_doctor_dashboard_php'>C:\xampp\htdocs\hospital_system\doctor_dashboard.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_find_doctor_php'>C:\xampp\htdocs\hospital_system\find_doctor.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_hospital_db_sql'>C:\xampp\htdocs\hospital_system\hospital_db.sql</a>
+<a href='#C:_xampp_htdocs_hospital_system_index_html'>C:\xampp\htdocs\hospital_system\index.html</a>
+<a href='#C:_xampp_htdocs_hospital_system_login_html'>C:\xampp\htdocs\hospital_system\login.html</a>
+<a href='#C:_xampp_htdocs_hospital_system_login_php'>C:\xampp\htdocs\hospital_system\login.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_login_staff_php'>C:\xampp\htdocs\hospital_system\login_staff.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_logout_php'>C:\xampp\htdocs\hospital_system\logout.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_patient_dashboard_php'>C:\xampp\htdocs\hospital_system\patient_dashboard.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_register_html'>C:\xampp\htdocs\hospital_system\register.html</a>
+<a href='#C:_xampp_htdocs_hospital_system_register_php'>C:\xampp\htdocs\hospital_system\register.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_register_staff_php'>C:\xampp\htdocs\hospital_system\register_staff.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_send_mail_helper_php'>C:\xampp\htdocs\hospital_system\send_mail_helper.php</a>
+<a href='#C:_xampp_htdocs_hospital_system_staff_portal_php'>C:\xampp\htdocs\hospital_system\staff_portal.php</a>
+</div>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_css_style_css">C:\xampp\htdocs\hospital_system\css\style.css</div>
+    <pre>:root {
+    --primary-maroon: #A31E22;
+    --secondary-navy: #003366;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --border-color: #dee2e6;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    
+    --grad-trust: linear-gradient(135deg, #003366 0%, #0052a3 100%);
+    --grad-healing: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    --grad-clean: linear-gradient(180deg, #ffffff 0%, #f1f4f9 100%);
+    --grad-emergency: linear-gradient(135deg, #ff5f6d 0%, #ffc371 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    background: var(--grad-clean);
+    
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+
+.top-bar {
+    background: var(--grad-trust);
+    
+    color: var(--white);
+    padding: 8px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 10px rgba(0, 51, 102, 0.2);
+}
+
+.top-bar .contact-info {
+    display: flex;
+    gap: 20px;
+}
+
+
+header {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 51, 102, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.logo-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-container {
+    text-decoration: none;
+    display: block;
+}
+
+.logo-container img {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+.tagline {
+    font-size: 0.72rem;
+    color: var(--secondary-navy);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: -5px;
+    padding-left: 53px;
+    
+}
+
+.tagline .blue {
+    color: #003366;
+}
+
+.tagline .black {
+    color: #000000;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--secondary-navy);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--white);
+    background: var(--grad-healing);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.about-content p.intro {
+    font-size: 1.25rem;
+    color: var(--secondary-navy);
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+.about-text {
+    text-align: justify;
+    color: var(--text-dark);
+    line-height: 1.8;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+}
+
+
+.hero {
+    position: relative;
+    height: 500px;
+    background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)),
+        
+        url('../images/hero-bg.png'),
+        url('images/hero-bg.png'),
+        #003366;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    color: var(--white);
+}
+
+.hero h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--white);
+    text-align: left;
+    max-width: 600px;
+    line-height: 1.2;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+
+.container {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 60px 0;
+}
+
+section:nth-child(even) {
+    background: var(--grad-clean);
+}
+
+h2 {
+    color: var(--secondary-navy);
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-maroon);
+}
+
+
+.button-link,
+button[type="submit"] {
+    display: inline-block;
+    padding: 14px 30px;
+    background: var(--grad-emergency);
+    
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.button-link:hover,
+button[type="submit"]:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 95, 109, 0.3);
+}
+
+.button-link.secondary {
+    background-color: var(--secondary-navy);
+}
+
+.button-link.secondary:hover {
+    background-color: #002244;
+}
+
+
+.services ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.services li {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    border-top: 5px solid transparent;
+    border-image: var(--grad-healing) 1;
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.services li:hover {
+    transform: translateY(-5px);
+}
+
+.services h3 {
+    color: var(--secondary-navy);
+    margin-bottom: 15px;
+}
+
+
+form {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--secondary-navy);
+    box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.1);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+th {
+    background-color: var(--secondary-navy);
+    color: var(--white);
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+tr:hover {
+    background-color: rgba(0, 51, 102, 0.02);
+}
+
+
+footer {
+    background: var(--grad-trust);
+    
+    color: var(--white);
+    padding: 80px 10% 20px;
+    position: relative;
+}
+
+footer .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+footer h4 {
+    color: var(--primary-maroon);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+footer p,
+footer li {
+    font-size: 0.9rem;
+    color: #cccccc;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer li {
+    margin-bottom: 12px;
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #00f2fe;
+    
+}
+
+.footer-bottom {
+    border-top: 1px solid #333333;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888888;
+}
+
+
+.dashboard-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 30px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.admin-nav a {
+    padding: 10px 20px;
+    background: var(--bg-light);
+    color: var(--secondary-navy);
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.admin-nav a.active {
+    background: var(--primary-maroon);
+    color: var(--white);
+}
+
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.doctor-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.doctor-card-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.doctor-card h4 {
+    color: var(--secondary-navy);
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.doctor-card .designation {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.btn-book {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-maroon);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.btn-book:hover {
+    background-color: #8A171B;
+}</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_js_script_js">C:\xampp\htdocs\hospital_system\js\script.js</div>
+    <pre>function validateEmail(email) {
+    const re = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    return re.test(String(email).toLowerCase());
+}
+
+function validatePhone(phone) {
+    const re = /^\d{10,15}$/;
+    return re.test(String(phone));
+}
+
+function validateDate(dateString) {
+    const selectedDate = new Date(dateString);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); 
+    return selectedDate &gt;= today;
+}
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const dateInput = document.getElementById('appDate');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    }
+});
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_admin_admins_php">C:\xampp\htdocs\hospital_system\admin_admins.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
+    header("Location: login.html");
+    exit();
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" &amp;&amp; isset($_POST['add_admin'])) {
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $gender = $_POST['gender'];
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $role = 'Admin';
+
+    
+    $photo = '';
+    if (isset($_FILES['photo']) &amp;&amp; $_FILES['photo']['error'] == 0) {
+        $target_dir = "uploads/";
+        if (!is_dir($target_dir)) {
+            mkdir($target_dir, 0777, true);
+        }
+        $filename = time() . "_" . basename($_FILES["photo"]["name"]);
+        $target_file = $target_dir . $filename;
+        if (getimagesize($_FILES["photo"]["tmp_name"]) !== false) {
+            if (move_uploaded_file($_FILES["photo"]["tmp_name"], $target_file)) {
+                $photo = $target_file;
+            }
+        }
+    }
+
+    
+    $check = $conn-&gt;query("SELECT * FROM users WHERE email='$email' OR phone='$phone'");
+    if ($check-&gt;num_rows &gt; 0) {
+        echo "&lt;script&gt;alert('Admin with this Email or Phone already exists!');&lt;/script&gt;";
+    } else {
+        $stmt = $conn-&gt;prepare("INSERT INTO users (name, email, phone, gender, password, role, photo) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt-&gt;bind_param("sssssss", $name, $email, $phone, $gender, $password, $role, $photo);
+
+        if ($stmt-&gt;execute()) {
+            echo "&lt;script&gt;alert('Admin Added Successfully!'); window.location.href='admin_admins.php';&lt;/script&gt;";
+        } else {
+            echo "Error: " . $conn-&gt;error;
+        }
+    }
+}
+
+
+if (isset($_GET['delete'])) {
+    $id = intval($_GET['delete']);
+    
+    if ($id == $_SESSION['user_id']) {
+        echo "&lt;script&gt;alert('You cannot delete yourself!'); window.location.href='admin_admins.php';&lt;/script&gt;";
+    } else {
+        $conn-&gt;query("DELETE FROM users WHERE id=$id AND role='Admin'");
+        header("Location: admin_admins.php");
+    }
+    exit();
+}
+?&gt;
+
+    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+
+    &lt;head&gt;
+        &lt;title&gt;Manage Admins - KACES HOSPITAL&lt;/title&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+        &lt;link href="https:
+    &lt;/head&gt;
+
+    &lt;body&gt;
+
+        &lt;div class="top-bar"&gt;
+            &lt;div class="contact-info"&gt;
+                &lt;span&gt;Administration Console - KACES HOSPITAL&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;header&gt;
+            &lt;div class="logo-wrapper"&gt;
+                &lt;a href="index.html" class="logo-container"&gt;
+                    &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+                &lt;/a&gt;
+                &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;h1&gt;Manage Admins&lt;/h1&gt;
+            &lt;nav&gt;
+                &lt;a href="admin_dashboard.php"&gt;Dashboard&lt;/a&gt;
+                &lt;a href="admin_doctors.php"&gt;Doctors&lt;/a&gt;
+                &lt;a href="admin_admins.php" class="active"&gt;Admins&lt;/a&gt;
+                &lt;a href="admin_patients.php"&gt;Patients&lt;/a&gt;
+                &lt;a href="admin_appointments.php"&gt;Appointments&lt;/a&gt;
+                &lt;a href="admin_reports.php"&gt;Reports&lt;/a&gt;
+                &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+            &lt;/nav&gt;
+        &lt;/header&gt;
+
+        &lt;div class="container"&gt;
+            &lt;section&gt;
+                &lt;div id="add-admin" style="margin-top: 30px;"&gt;
+                    &lt;h3 style="color: var(--secondary-navy);"&gt;Add New Admin&lt;/h3&gt;
+                    &lt;form method="POST" enctype="multipart/form-data"
+                        style="box-shadow: var(--shadow-sm); padding: 30px; background: var(--white);"&gt;
+                        &lt;input type="hidden" name="add_admin" value="1"&gt;
+                        &lt;div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;"&gt;
+                            &lt;input type="text" name="name" placeholder="Full Name" required style="margin-bottom: 0;"&gt;
+                            &lt;input type="email" name="email" placeholder="Email" required style="margin-bottom: 0;"&gt;
+                            &lt;input type="text" name="phone" placeholder="Phone" required style="margin-bottom: 0;"&gt;
+                            &lt;select name="gender" required style="margin-bottom: 0;"&gt;
+                                &lt;option value=""&gt;Select Gender&lt;/option&gt;
+                                &lt;option value="Male"&gt;Male&lt;/option&gt;
+                                &lt;option value="Female"&gt;Female&lt;/option&gt;
+                            &lt;/select&gt;
+                            &lt;input type="password" name="password" placeholder="Password" required
+                                style="margin-bottom: 0;"&gt;
+                            &lt;div style="grid-column: span 1;"&gt;
+                                &lt;label
+                                    style="display: block; margin-bottom: 5px; font-size: 0.9rem; color: var(--text-muted);"&gt;Admin
+                                    Photo:&lt;/label&gt;
+                                &lt;input type="file" name="photo" accept="image/*"
+                                    style="margin-bottom: 0; padding: 8px;"&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;button type="submit" style="width: 100%; margin-top: 20px;"&gt;Add Admin&lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/div&gt;
+
+                &lt;h3 style="color: var(--secondary-navy); margin-top: 50px;"&gt;Existing Admins&lt;/h3&gt;
+                &lt;table&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                            &lt;th&gt;Sl. No.&lt;/th&gt;
+                            &lt;th&gt;Photo&lt;/th&gt;
+                            &lt;th&gt;Name&lt;/th&gt;
+                            &lt;th&gt;Gender&lt;/th&gt;
+                            &lt;th&gt;Email&lt;/th&gt;
+                            &lt;th&gt;Phone&lt;/th&gt;
+                            &lt;th&gt;Action&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        &lt;?php
+                        $result = $conn-&gt;query("SELECT * FROM users WHERE role='Admin'");
+                        $sno = 1;
+                        while ($row = $result-&gt;fetch_assoc()) {
+                            $photo_src = !empty($row['photo']) ? $row['photo'] : 'https:
+                            echo "&lt;tr&gt;
+                            &lt;td&gt;{$sno}&lt;/td&gt;
+                            &lt;td&gt;&lt;img src='{$photo_src}' alt='Photo' style='width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid 
+                            &lt;td&gt;{$row['name']}&lt;/td&gt;
+                            &lt;td&gt;{$row['gender']}&lt;/td&gt;
+                            &lt;td&gt;{$row['email']}&lt;/td&gt;
+                            &lt;td&gt;{$row['phone']}&lt;/td&gt;
+                            &lt;td&gt;";
+                            if ($row['id'] != $_SESSION['user_id']) {
+                                echo "&lt;a href='admin_admins.php?delete={$row['id']}' style='color: 
+                            } else {
+                                echo "&lt;span style='color: 
+                            }
+                            echo "&lt;/td&gt;
+                        &lt;/tr&gt;";
+                            $sno++;
+                        }
+                        ?&gt;
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+            &lt;/section&gt;
+        &lt;/div&gt;
+
+        &lt;footer&gt;
+            &lt;div class="footer-bottom"&gt;
+                &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/footer&gt;
+    &lt;/body&gt;
+
+    &lt;/html&gt;</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_admin_appointments_php">C:\xampp\htdocs\hospital_system\admin_appointments.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+include 'send_mail_helper.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
+    header("Location: login.html");
+    exit();
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    if (isset($_POST['update_status'])) {
+        $id = $_POST['appoint_id'];
+        $status = $_POST['status'];
+        $conn-&gt;query("UPDATE appointments SET status='$status' WHERE id=$id");
+
+        
+        if ($status == 'Approved' || $status == 'Rejected') {
+            $appt = $conn-&gt;query("SELECT * FROM appointments WHERE id=$id")-&gt;fetch_assoc();
+            sendAppointmentEmail($appt['patient_id'], $appt['doctor_name'], $appt['appointment_date'], $status, $appt['prescription']);
+        }
+    }
+
+    if (isset($_POST['assign_doctor'])) {
+        $id = $_POST['appoint_id'];
+        $doctor_name = $_POST['doctor_name'];
+        $conn-&gt;query("UPDATE appointments SET doctor_name='$doctor_name' WHERE id=$id");
+    }
+}
+
+if (isset($_GET['delete'])) {
+    $id = $_GET['delete'];
+    $conn-&gt;query("DELETE FROM appointments WHERE id=$id");
+    header("Location: admin_appointments.php");
+}
+
+
+$doc_result = $conn-&gt;query("SELECT name FROM users WHERE role='Doctor'");
+$doctors = [];
+while ($d = $doc_result-&gt;fetch_assoc()) {
+    $doctors[] = "Dr. " . $d['name']; 
+}
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Manage Appointments - Admin&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;Administration Console - KACES HOSPITAL&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h1&gt;Manage Appointments&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="admin_dashboard.php"&gt;Dashboard&lt;/a&gt;
+            &lt;a href="admin_doctors.php"&gt;Doctors&lt;/a&gt;
+            &lt;a href="admin_patients.php"&gt;Patients&lt;/a&gt;
+            &lt;a href="admin_appointments.php" class="active"&gt;Appointments&lt;/a&gt;
+            &lt;a href="admin_reports.php"&gt;Reports&lt;/a&gt;
+            &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;div class="container"&gt;
+        &lt;section&gt;
+            &lt;h3 style="color: var(--secondary-navy); margin-top: 30px;"&gt;All Appointments&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Patient&lt;/th&gt;
+                        &lt;th&gt;Assigned Doctor&lt;/th&gt;
+                        &lt;th&gt;Date&lt;/th&gt;
+                        &lt;th&gt;Time&lt;/th&gt;
+                        &lt;th&gt;Reason&lt;/th&gt;
+                        &lt;th&gt;Status&lt;/th&gt;
+                        &lt;th&gt;Action&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$sql = "SELECT appointments.*, users.name as patient_name 
+                                        FROM appointments 
+                                        JOIN users ON appointments.patient_id = users.id 
+                                        ORDER BY appointment_date DESC";
+$result = $conn-&gt;query($sql);
+$sno = 1;
+
+while ($row = $result-&gt;fetch_assoc()) {
+    $statusColor = ($row['status'] == 'Approved') ? 'green' : (($row['status'] == 'Rejected') ? 'red' : 'orange');
+
+    echo "&lt;tr&gt;
+                            &lt;td&gt;{$sno}&lt;/td&gt;
+                    &lt;td&gt;{$row['patient_name']}&lt;/td&gt;
+                    
+                    &lt;!-- Assign Doctor Form --&gt;
+                    &lt;td&gt;
+                        &lt;form method='POST'&gt;
+                            &lt;input type='hidden' name='appoint_id' value='{$row['id']}'&gt;
+                            &lt;input type='hidden' name='assign_doctor' value='1'&gt;
+                            &lt;select name='doctor_name' onchange='this.form.submit()'&gt;
+                                &lt;option value='{$row['doctor_name']}'&gt;{$row['doctor_name']}&lt;/option&gt;";
+    foreach ($doctors as $doc) {
+        if ($doc != $row['doctor_name']) {
+            echo "&lt;option value='$doc'&gt;$doc&lt;/option&gt;";
+        }
+    }
+    echo "      &lt;/select&gt;
+                        &lt;/form&gt;
+                    &lt;/td&gt;
+
+                    &lt;td&gt;{$row['appointment_date']}&lt;/td&gt;
+                    &lt;td&gt;" . date("h:i A", strtotime($row['appointment_time'])) . "&lt;/td&gt;
+                    &lt;td&gt;{$row['reason']}&lt;/td&gt;
+                    
+                    &lt;!-- Status Update Form --&gt;
+                    &lt;td&gt;
+                        &lt;form method='POST'&gt;
+                            &lt;input type='hidden' name='appoint_id' value='{$row['id']}'&gt;
+                            &lt;input type='hidden' name='update_status' value='1'&gt;
+                            &lt;select name='status' onchange='this.form.submit()'&gt;
+                                &lt;option value='{$row['status']}'&gt;{$row['status']}&lt;/option&gt;
+                                &lt;option value='Pending'&gt;Pending&lt;/option&gt;
+                                &lt;option value='Approved'&gt;Approved&lt;/option&gt;
+                                &lt;option value='Rejected'&gt;Rejected&lt;/option&gt;
+                                &lt;option value='Completed'&gt;Completed&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/form&gt;
+                    &lt;/td&gt;
+
+                    &lt;td&gt;
+                        &lt;a href='admin_appointments.php?delete={$row['id']}' class='btn-delete' onclick='return confirm(\"Delete Appointment?\")'&gt;Delete&lt;/a&gt;
+                &lt;/tr&gt;";
+    $sno++;
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_admin_dashboard_php">C:\xampp\htdocs\hospital_system\admin_dashboard.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
+    header("Location: login.html");
+    exit();
+}
+
+if (isset($_GET['delete'])) {
+    $id = $_GET['delete'];
+    $conn-&gt;query("DELETE FROM users WHERE id=$id");
+    header("Location: admin_dashboard.php");
+}
+
+if (isset($_GET['delete_appoint'])) {
+    $id = $_GET['delete_appoint'];
+    $conn-&gt;query("DELETE FROM appointments WHERE id=$id");
+    header("Location: admin_dashboard.php");
+}
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Admin Dashboard - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;Administration Console - KACES HOSPITAL&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h1&gt;Admin Dashboard&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="admin_dashboard.php" class="active"&gt;Dashboard&lt;/a&gt;
+            &lt;a href="admin_doctors.php"&gt;Doctors&lt;/a&gt;
+            &lt;a href="admin_admins.php"&gt;Admins&lt;/a&gt;
+            &lt;a href="admin_patients.php"&gt;Patients&lt;/a&gt;
+            &lt;a href="admin_appointments.php"&gt;Appointments&lt;/a&gt;
+            &lt;a href="admin_reports.php"&gt;Reports&lt;/a&gt;
+            &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;div class="container"&gt;
+        &lt;!-- Admin Profile Section --&gt;
+        &lt;div style="display: flex; align-items: center; gap: 20px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow-sm); margin-top: 30px;"&gt;
+            &lt;?php
+$admin_id = $_SESSION['user_id'];
+$admin_query = $conn-&gt;query("SELECT photo FROM users WHERE id='$admin_id'");
+$admin_data = $admin_query-&gt;fetch_assoc();
+$photo_src = !empty($admin_data['photo']) ? $admin_data['photo'] : 'https:
+?&gt;
+            &lt;img src="&lt;?php echo $photo_src; ?&gt;" alt="Admin Profile" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-maroon);"&gt;
+            &lt;div&gt;
+                &lt;h2 style="margin: 0; color: var(--secondary-navy);"&gt;Welcome, &lt;?php echo $_SESSION['name']; ?&gt;&lt;/h2&gt;
+                &lt;p style="margin: 5px 0; color: var(--text-muted);"&gt;Administrator Console | KACES Hospital&lt;/p&gt;
+                &lt;div style="display: flex; gap: 10px; margin-top: 10px;"&gt;
+                    &lt;a href="admin_admins.php" class="button-link" style="padding: 8px 20px; font-size: 0.9rem; background: var(--secondary-navy); color: white; text-decoration: none; border-radius: 4px; font-weight: 700;"&gt;ADD ADMINS&lt;/a&gt;
+                    &lt;a href="logout.php" class="button-link secondary" style="padding: 8px 20px; font-size: 0.9rem; border: 1px solid 
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;section style="margin-top: 50px;"&gt;
+            &lt;h3 style="color: var(--secondary-navy);"&gt;Doctor Management Summary&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Name&lt;/th&gt;
+                        &lt;th&gt;Department&lt;/th&gt;
+                        &lt;th&gt;Email&lt;/th&gt;
+                        &lt;th&gt;Action&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$result = $conn-&gt;query("SELECT * FROM users WHERE role='Doctor' LIMIT 5");
+$sno = 1;
+while ($row = $result-&gt;fetch_assoc()) {
+    echo "&lt;tr&gt;
+                            &lt;td&gt;{$sno}&lt;/td&gt;
+                            &lt;td&gt;{$row['name']}&lt;/td&gt;
+                            &lt;td&gt;{$row['department']}&lt;/td&gt;
+                            &lt;td&gt;{$row['email']}&lt;/td&gt;
+                            &lt;td&gt;&lt;a href='admin_dashboard.php?delete={$row['id']}' style='color: 
+                        &lt;/tr&gt;";
+    $sno++;
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+            &lt;div style="text-align: right; margin-top: 10px;"&gt;
+                &lt;a href="admin_doctors.php" style="color: var(--primary-maroon); font-weight: bold; text-decoration: none;"&gt;View All Doctors &amp;rarr;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;section style="margin-top: 40px;"&gt;
+            &lt;h3 style="color: var(--secondary-navy);"&gt;Recent Patient Registrations&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Name&lt;/th&gt;
+                        &lt;th&gt;Age&lt;/th&gt;
+                        &lt;th&gt;Email&lt;/th&gt;
+                        &lt;th&gt;Action&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$result = $conn-&gt;query("SELECT * FROM users WHERE role='Patient' ORDER BY id DESC LIMIT 5");
+$sno = 1;
+while ($row = $result-&gt;fetch_assoc()) {
+    echo "&lt;tr&gt;
+                            &lt;td&gt;{$sno}&lt;/td&gt;
+                            &lt;td&gt;{$row['name']}&lt;/td&gt;
+                            &lt;td&gt;{$row['age']}&lt;/td&gt;
+                            &lt;td&gt;{$row['email']}&lt;/td&gt;
+                            &lt;td&gt;&lt;a href='admin_dashboard.php?delete={$row['id']}' style='color: 
+                        &lt;/tr&gt;";
+    $sno++;
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+            &lt;div style="text-align: right; margin-top: 10px;"&gt;
+                &lt;a href="admin_patients.php" style="color: var(--primary-maroon); font-weight: bold; text-decoration: none;"&gt;Manage All Patients &amp;rarr;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;section style="margin-top: 40px; margin-bottom: 50px;"&gt;
+            &lt;h3 style="color: var(--secondary-navy);"&gt;Latest Appointments&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Patient Name&lt;/th&gt;
+                        &lt;th&gt;Doctor Name&lt;/th&gt;
+                        &lt;th&gt;Date&lt;/th&gt;
+                        &lt;th&gt;Status&lt;/th&gt;
+                        &lt;th&gt;Action&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$sql = "SELECT appointments.*, users.name as patient_name 
+                            FROM appointments 
+                            JOIN users ON appointments.patient_id = users.id
+                            ORDER BY id DESC LIMIT 5";
+$result = $conn-&gt;query($sql);
+$sno = 1;
+while ($row = $result-&gt;fetch_assoc()) {
+    echo "&lt;tr&gt;
+                            &lt;td&gt;{$sno}&lt;/td&gt;
+                            &lt;td&gt;{$row['patient_name']}&lt;/td&gt;
+                            &lt;td&gt;{$row['doctor_name']}&lt;/td&gt;
+                            &lt;td&gt;{$row['appointment_date']}&lt;/td&gt;
+                            &lt;td&gt;{$row['status']}&lt;/td&gt;
+                            &lt;td&gt;
+                                &lt;a href='admin_dashboard.php?delete_appoint={$row['id']}' style='color: 
+                            &lt;/td&gt;
+                        &lt;/tr&gt;";
+    $sno++;
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+            &lt;div style="text-align: right; margin-top: 10px;"&gt;
+                &lt;a href="admin_appointments.php" style="color: var(--primary-maroon); font-weight: bold; text-decoration: none;"&gt;Process All Appointments &amp;rarr;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_admin_doctors_php">C:\xampp\htdocs\hospital_system\admin_doctors.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
+    header("Location: login.html");
+    exit();
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" &amp;&amp; isset($_POST['add_doctor'])) {
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $gender = $_POST['gender'];
+    $department = $_POST['department'];
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $role = 'Doctor';
+
+    
+    $photo = '';
+    if (isset($_FILES['photo']) &amp;&amp; $_FILES['photo']['error'] == 0) {
+        $target_dir = "uploads/";
+        if (!is_dir($target_dir)) {
+            mkdir($target_dir, 0777, true);
+        }
+        $filename = time() . "_" . basename($_FILES["photo"]["name"]);
+        $target_file = $target_dir . $filename;
+        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
+
+        
+        $check = getimagesize($_FILES["photo"]["tmp_name"]);
+        if ($check !== false) {
+            if (move_uploaded_file($_FILES["photo"]["tmp_name"], $target_file)) {
+                $photo = $target_file;
+            }
+        }
+    }
+
+    
+    $check = $conn-&gt;query("SELECT * FROM users WHERE email='$email' OR phone='$phone'");
+    if ($check-&gt;num_rows &gt; 0) {
+        echo "&lt;script&gt;alert('Doctor with this Email or Phone already exists!');&lt;/script&gt;";
+    }
+    else {
+        $stmt = $conn-&gt;prepare("INSERT INTO users (name, email, phone, gender, department, password, role, photo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt-&gt;bind_param("ssssssss", $name, $email, $phone, $gender, $department, $password, $role, $photo);
+
+        if ($stmt-&gt;execute()) {
+            echo "&lt;script&gt;alert('Doctor Added Successfully!'); window.location.href='admin_doctors.php';&lt;/script&gt;";
+        }
+        else {
+            echo "Error: " . $conn-&gt;error;
+        }
+    }
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" &amp;&amp; isset($_POST['edit_doctor'])) {
+    $id         = intval($_POST['doctor_id']);
+    $name       = $conn-&gt;real_escape_string($_POST['name']);
+    $email      = $conn-&gt;real_escape_string($_POST['email']);
+    $phone      = $conn-&gt;real_escape_string($_POST['phone']);
+    $gender     = $conn-&gt;real_escape_string($_POST['gender']);
+    $department = $conn-&gt;real_escape_string($_POST['department']);
+    $age        = intval($_POST['age']);
+
+    
+    $photo_sql = '';
+    if (isset($_FILES['photo']) &amp;&amp; $_FILES['photo']['error'] == 0) {
+        $target_dir = "uploads/";
+        if (!is_dir($target_dir)) mkdir($target_dir, 0777, true);
+        $filename    = time() . "_" . basename($_FILES["photo"]["name"]);
+        $target_file = $target_dir . $filename;
+        if (getimagesize($_FILES["photo"]["tmp_name"]) !== false) {
+            if (move_uploaded_file($_FILES["photo"]["tmp_name"], $target_file)) {
+                $photo_sql = ", photo='$target_file'";
+            }
+        }
+    }
+
+    
+    $pass_sql = '';
+    if (!empty($_POST['password'])) {
+        $new_pass = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $pass_sql = ", password='$new_pass'";
+    }
+
+    $sql = "UPDATE users SET name='$name', email='$email', phone='$phone', gender='$gender', department='$department', age='$age'$photo_sql$pass_sql WHERE id=$id";
+    if ($conn-&gt;query($sql)) {
+        echo "&lt;script&gt;alert('Doctor updated successfully!'); window.location.href='admin_doctors.php';&lt;/script&gt;";
+    } else {
+        echo "&lt;script&gt;alert('Error updating: " . $conn-&gt;error . "');&lt;/script&gt;";
+    }
+}
+
+
+if (isset($_GET['delete'])) {
+    $id = intval($_GET['delete']);
+    $conn-&gt;query("DELETE FROM users WHERE id=$id");
+    header("Location: admin_doctors.php");
+    exit();
+}
+
+
+$edit_doctor = null;
+if (isset($_GET['edit'])) {
+    $eid = intval($_GET['edit']);
+    $res = $conn-&gt;query("SELECT * FROM users WHERE id=$eid AND role='Doctor' LIMIT 1");
+    if ($res &amp;&amp; $res-&gt;num_rows &gt; 0) {
+        $edit_doctor = $res-&gt;fetch_assoc();
+    }
+}
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Manage Doctors - Admin&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Manage Doctors - Admin&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;Administration Console - KACES HOSPITAL&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h1&gt;Manage Doctors&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="admin_dashboard.php"&gt;Dashboard&lt;/a&gt;
+            &lt;a href="admin_doctors.php" class="active"&gt;Doctors&lt;/a&gt;
+            &lt;a href="admin_patients.php"&gt;Patients&lt;/a&gt;
+            &lt;a href="admin_appointments.php"&gt;Appointments&lt;/a&gt;
+            &lt;a href="admin_reports.php"&gt;Reports&lt;/a&gt;
+            &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;div class="container"&gt;
+        &lt;section&gt;
+            &lt;div id="add-doctor" style="margin-top: 30px;"&gt;
+                &lt;h3 style="color: var(--secondary-navy);"&gt;Add New Doctor&lt;/h3&gt;
+                &lt;form method="POST" enctype="multipart/form-data" style="box-shadow: var(--shadow-sm); padding: 30px; background: var(--white);"&gt;
+                    &lt;input type="hidden" name="add_doctor" value="1"&gt;
+                    &lt;div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;"&gt;
+                        &lt;input type="text" name="name" placeholder="Name" required style="margin-bottom: 0;"&gt;
+                        &lt;input type="email" name="email" placeholder="Email" required style="margin-bottom: 0;"&gt;
+                        &lt;input type="text" name="phone" placeholder="Phone" required style="margin-bottom: 0;"&gt;
+                        &lt;select name="gender" required style="margin-bottom: 0;"&gt;
+                            &lt;option value=""&gt;Select Gender&lt;/option&gt;
+                            &lt;option value="Male"&gt;Male&lt;/option&gt;
+                            &lt;option value="Female"&gt;Female&lt;/option&gt;
+                        &lt;/select&gt;
+                        &lt;select name="department" required style="margin-bottom: 0;"&gt;
+                            &lt;option value=""&gt;Select Specialization&lt;/option&gt;
+                            &lt;option value="General Physician (MBBS, MD)"&gt;General Physician (MBBS, MD)&lt;/option&gt;
+                            &lt;option value="Cardiologist (DM Cardiology) - Heart Specialist"&gt;Cardiologist (DM Cardiology) - Heart Specialist&lt;/option&gt;
+                            &lt;option value="Neurologist (DM Neurology) - Brain &amp; Nerve Specialist"&gt;Neurologist (DM Neurology) - Brain &amp; Nerve Specialist&lt;/option&gt;
+                            &lt;option value="Orthopedic Surgeon (MS Orthopedics) - Bone &amp; Joint Specialist"&gt;Orthopedic Surgeon (MS Orthopedics) - Bone &amp; Joint Specialist&lt;/option&gt;
+                            &lt;option value="Pediatrician (MD Pediatrics) - Child Specialist"&gt;Pediatrician (MD Pediatrics) - Child Specialist&lt;/option&gt;
+                            &lt;option value="Gynecologist &amp; Obstetrician (MS OBG) - Women &amp; Pregnancy Specialist"&gt;Gynecologist &amp; Obstetrician (MS OBG) - Women &amp; Pregnancy Specialist&lt;/option&gt;
+                            &lt;option value="Dermatologist (MD Dermatology) - Skin Specialist"&gt;Dermatologist (MD Dermatology) - Skin Specialist&lt;/option&gt;
+                            &lt;option value="ENT Specialist (MS ENT) - Ear, Nose &amp; Throat"&gt;ENT Specialist (MS ENT) - Ear, Nose &amp; Throat&lt;/option&gt;
+                            &lt;option value="General Surgeon (MS General Surgery)"&gt;General Surgeon (MS General Surgery)&lt;/option&gt;
+                            &lt;option value="Psychiatrist (MD Psychiatry) - Mental Health Specialist"&gt;Psychiatrist (MD Psychiatry) - Mental Health Specialist&lt;/option&gt;
+                        &lt;/select&gt;
+                        &lt;input type="password" name="password" placeholder="Password" required style="margin-bottom: 0;"&gt;
+                        &lt;div style="grid-column: span 1;"&gt;
+                            &lt;label style="display: block; margin-bottom: 5px; font-size: 0.9rem; color: var(--text-muted);"&gt;Doctor Photo:&lt;/label&gt;
+                            &lt;input type="file" name="photo" accept="image/*" style="margin-bottom: 0; padding: 8px;"&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;button type="submit" style="width: 100%; margin-top: 20px;"&gt;Add Doctor&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+
+            &lt;?php if ($edit_doctor): ?&gt;
+            &lt;!-- ===== EDIT DOCTOR FORM ===== --&gt;
+            &lt;div id="edit-doctor" style="margin-top: 40px; border: 2px solid var(--secondary-navy); border-radius: 8px; padding: 30px; background: 
+                &lt;h3 style="color: var(--secondary-navy); margin-bottom: 20px;"&gt;Edit Doctor â€” &lt;?= htmlspecialchars($edit_doctor['name']) ?&gt;&lt;/h3&gt;
+                &lt;form method="POST" enctype="multipart/form-data"&gt;
+                    &lt;input type="hidden" name="edit_doctor" value="1"&gt;
+                    &lt;input type="hidden" name="doctor_id" value="&lt;?= $edit_doctor['id'] ?&gt;"&gt;
+                    &lt;div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;"&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;input type="text" name="name" value="&lt;?= htmlspecialchars($edit_doctor['name']) ?&gt;" required style="margin-bottom:0; width:100%; box-sizing:border-box;"&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;input type="email" name="email" value="&lt;?= htmlspecialchars($edit_doctor['email']) ?&gt;" required style="margin-bottom:0; width:100%; box-sizing:border-box;"&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;input type="text" name="phone" value="&lt;?= htmlspecialchars($edit_doctor['phone']) ?&gt;" required style="margin-bottom:0; width:100%; box-sizing:border-box;"&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;input type="number" name="age" value="&lt;?= htmlspecialchars($edit_doctor['age']) ?&gt;" required style="margin-bottom:0; width:100%; box-sizing:border-box;"&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;select name="gender" required style="margin-bottom:0; width:100%; box-sizing:border-box;"&gt;
+                                &lt;option value="Male" &lt;?= $edit_doctor['gender']=='Male'?'selected':'' ?&gt;&gt;Male&lt;/option&gt;
+                                &lt;option value="Female" &lt;?= $edit_doctor['gender']=='Female'?'selected':'' ?&gt;&gt;Female&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;select name="department" required style="margin-bottom:0; width:100%; box-sizing:border-box;"&gt;
+                                &lt;?php
+                                $depts = [
+                                    "General Physician (MBBS, MD)",
+                                    "Cardiologist (DM Cardiology) - Heart Specialist",
+                                    "Neurologist (DM Neurology) - Brain &amp; Nerve Specialist",
+                                    "Orthopedic Surgeon (MS Orthopedics) - Bone &amp; Joint Specialist",
+                                    "Pediatrician (MD Pediatrics) - Child Specialist",
+                                    "Gynecologist &amp; Obstetrician (MS OBG) - Women &amp; Pregnancy Specialist",
+                                    "Dermatologist (MD Dermatology) - Skin Specialist",
+                                    "ENT Specialist (MS ENT) - Ear, Nose &amp; Throat",
+                                    "General Surgeon (MS General Surgery)",
+                                    "Psychiatrist (MD Psychiatry) - Mental Health Specialist"
+                                ];
+                                foreach ($depts as $d) {
+                                    $sel = ($edit_doctor['department'] === $d) ? 'selected' : '';
+                                    echo "&lt;option value=\"$d\" $sel&gt;$d&lt;/option&gt;";
+                                }
+                                ?&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;input type="password" name="password" placeholder="New password (optional)" style="margin-bottom:0; width:100%; box-sizing:border-box;"&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;label style="font-size:0.85rem; color:
+                            &lt;input type="file" name="photo" accept="image/*" style="margin-bottom:0; padding:8px;"&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div style="display:flex; gap:15px; margin-top:22px;"&gt;
+                        &lt;button type="submit" style="background: var(--secondary-navy); flex:1;"&gt;Save Changes&lt;/button&gt;
+                        &lt;a href="admin_doctors.php" style="flex:1; display:block; text-align:center; padding:12px; background:
+                    &lt;/div&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+            &lt;?php endif; ?&gt;
+
+            &lt;h3 style="color: var(--secondary-navy); margin-top: 50px;"&gt;Current Specialists&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Photo&lt;/th&gt;
+                        &lt;th&gt;Name&lt;/th&gt;
+                        &lt;th&gt;Gender&lt;/th&gt;
+                        &lt;th&gt;Department&lt;/th&gt;
+                        &lt;th&gt;Email&lt;/th&gt;
+                        &lt;th&gt;Phone&lt;/th&gt;
+                        &lt;th&gt;Action&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$result = $conn-&gt;query("SELECT * FROM users WHERE role='Doctor'");
+$sno = 1;
+while ($row = $result-&gt;fetch_assoc()) {
+    $photo_src = !empty($row['photo']) ? $row['photo'] : 'https:
+    echo "&lt;tr&gt;
+                            &lt;td&gt;{$sno}&lt;/td&gt;
+                            &lt;td&gt;&lt;img src='{$photo_src}' alt='Photo' style='width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid 
+                            &lt;td&gt;{$row['name']}&lt;/td&gt;
+                            &lt;td&gt;{$row['gender']}&lt;/td&gt;
+                            &lt;td&gt;{$row['department']}&lt;/td&gt;
+                            &lt;td&gt;{$row['email']}&lt;/td&gt;
+                            &lt;td&gt;{$row['phone']}&lt;/td&gt;
+                            &lt;td&gt;
+                                &lt;a href='admin_doctors.php?edit={$row['id']}' style='color: 
+                                &lt;a href='admin_doctors.php?delete={$row['id']}' style='color: 
+                            &lt;/td&gt;
+                        &lt;/tr&gt;";
+    $sno++;
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_admin_patients_php">C:\xampp\htdocs\hospital_system\admin_patients.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
+    header("Location: login.html");
+    exit();
+}
+
+
+if (isset($_GET['delete'])) {
+    $id = $_GET['delete'];
+    $conn-&gt;query("DELETE FROM users WHERE id=$id");
+    header("Location: admin_patients.php");
+}
+
+
+$search = "";
+if (isset($_GET['search'])) {
+    $search = $_GET['search'];
+    $sql = "SELECT * FROM users WHERE role='Patient' AND (name LIKE '%$search%' OR email LIKE '%$search%' OR phone LIKE '%$search%')";
+}
+else {
+    $sql = "SELECT * FROM users WHERE role='Patient'";
+}
+$result = $conn-&gt;query($sql);
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Manage Patients - Admin&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;Administration Console - KACES HOSPITAL&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h1&gt;Manage Patients&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="admin_dashboard.php"&gt;Dashboard&lt;/a&gt;
+            &lt;a href="admin_doctors.php"&gt;Doctors&lt;/a&gt;
+            &lt;a href="admin_patients.php" class="active"&gt;Patients&lt;/a&gt;
+            &lt;a href="admin_appointments.php"&gt;Appointments&lt;/a&gt;
+            &lt;a href="admin_reports.php"&gt;Reports&lt;/a&gt;
+            &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;div class="container"&gt;
+        &lt;section&gt;
+            &lt;div style="max-width: 600px; margin: 20px auto;"&gt;
+                &lt;form method="GET" style="box-shadow: none; padding: 0; background: none;"&gt;
+                    &lt;div style="display: flex; gap: 10px;"&gt;
+                        &lt;input type="text" name="search" placeholder="Search by Name, Email or Phone" value="&lt;?php echo htmlspecialchars($search); ?&gt;" style="margin-bottom: 0;"&gt;
+                        &lt;button type="submit" style="white-space: nowrap; padding: 10px 20px;"&gt;Search&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+
+            &lt;h3 style="color: var(--secondary-navy); margin-top: 30px;"&gt;Registered Patients&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Name&lt;/th&gt;
+                        &lt;th&gt;Age&lt;/th&gt;
+                        &lt;th&gt;Gender&lt;/th&gt;
+                        &lt;th&gt;Email&lt;/th&gt;
+                        &lt;th&gt;Phone&lt;/th&gt;
+                        &lt;th&gt;Action&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+if ($result-&gt;num_rows &gt; 0) {
+    $sno = 1;
+    while ($row = $result-&gt;fetch_assoc()) {
+        echo "&lt;tr&gt;
+                                &lt;td&gt;{$sno}&lt;/td&gt;
+                                &lt;td&gt;{$row['name']}&lt;/td&gt;
+                                &lt;td&gt;{$row['age']}&lt;/td&gt;
+                                &lt;td&gt;{$row['gender']}&lt;/td&gt;
+                                &lt;td&gt;{$row['email']}&lt;/td&gt;
+                                &lt;td&gt;{$row['phone']}&lt;/td&gt;
+                                &lt;td&gt;
+                                    &lt;a href='admin_patients.php?delete={$row['id']}' style='color: 
+                                &lt;/td&gt;
+                            &lt;/tr&gt;";
+        $sno++;
+    }
+}
+else {
+    echo "&lt;tr&gt;&lt;td colspan='7' style='text-align: center;'&gt;No patients found.&lt;/td&gt;&lt;/tr&gt;";
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_admin_reports_php">C:\xampp\htdocs\hospital_system\admin_reports.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
+    header("Location: login.html");
+    exit();
+}
+
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Reports - Admin&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+    &lt;style&gt;
+        @media print {
+            .no-print, header, nav, .top-bar, footer { display: none !important; }
+            .container { width: 100%; margin: 0; padding: 0; }
+            table { box-shadow: none; border: 1px solid 
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;Administration Console - KACES HOSPITAL&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h1&gt;Reports&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="admin_dashboard.php"&gt;Dashboard&lt;/a&gt;
+            &lt;a href="admin_doctors.php"&gt;Doctors&lt;/a&gt;
+            &lt;a href="admin_patients.php"&gt;Patients&lt;/a&gt;
+            &lt;a href="admin_appointments.php"&gt;Appointments&lt;/a&gt;
+            &lt;a href="admin_reports.php" class="active"&gt;Reports&lt;/a&gt;
+            &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;div class="container"&gt;
+        &lt;section&gt;
+            &lt;div style="margin: 25px 0;" class="no-print"&gt;
+                &lt;button onclick="window.print()" class="button-link secondary"&gt;Print Report&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;h3 style="color: var(--secondary-navy);"&gt;Doctor Workload Report&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Doctor Name&lt;/th&gt;
+                        &lt;th&gt;Total Appointments&lt;/th&gt;
+                        &lt;th&gt;Completed&lt;/th&gt;
+                        &lt;th&gt;Pending&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$sql = "SELECT doctor_name, 
+                                                    COUNT(*) as total, 
+                                                    SUM(CASE WHEN status='Completed' THEN 1 ELSE 0 END) as completed,
+                                                    SUM(CASE WHEN status='Pending' THEN 1 ELSE 0 END) as pending
+                                                FROM appointments 
+                                                GROUP BY doctor_name";
+$result = $conn-&gt;query($sql);
+$sno = 1;
+while ($row = $result-&gt;fetch_assoc()) {
+    echo "&lt;tr&gt;
+                                                &lt;td&gt;{$sno}&lt;/td&gt;
+                                                &lt;td&gt;{$row['doctor_name']}&lt;/td&gt;
+                                                &lt;td&gt;{$row['total']}&lt;/td&gt;
+                                                &lt;td&gt;{$row['completed']}&lt;/td&gt;
+                                                &lt;td&gt;{$row['pending']}&lt;/td&gt;
+                                            &lt;/tr&gt;";
+    $sno++;
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+
+            &lt;h3 style="color: var(--secondary-navy); margin-top: 40px;"&gt;Appointments Summary&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Total Appointments&lt;/th&gt;
+                        &lt;th&gt;Approved&lt;/th&gt;
+                        &lt;th&gt;Rejected&lt;/th&gt;
+                        &lt;th&gt;Pending&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$sql = "SELECT 
+                                COUNT(*) as total,
+                                SUM(CASE WHEN status='Approved' THEN 1 ELSE 0 END) as approved,
+                                SUM(CASE WHEN status='Rejected' THEN 1 ELSE 0 END) as rejected,
+                                SUM(CASE WHEN status='Pending' THEN 1 ELSE 0 END) as pending
+                            FROM appointments";
+$row = $conn-&gt;query($sql)-&gt;fetch_assoc();
+echo "&lt;tr&gt;
+                        &lt;td&gt;{$row['total']}&lt;/td&gt;
+                        &lt;td&gt;{$row['approved']}&lt;/td&gt;
+                        &lt;td&gt;{$row['rejected']}&lt;/td&gt;
+                        &lt;td&gt;{$row['pending']}&lt;/td&gt;
+                    &lt;/tr&gt;";
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_appointment_php">C:\xampp\htdocs\hospital_system\appointment.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $conn-&gt;real_escape_string($_POST['name']);
+    $email = $conn-&gt;real_escape_string($_POST['email']);
+    $phone = $conn-&gt;real_escape_string($_POST['phone']);
+    $age = $conn-&gt;real_escape_string($_POST['age']);
+    $gender = $conn-&gt;real_escape_string($_POST['gender']);
+
+    $doctor_name = isset($_POST['doctor_name']) ? $conn-&gt;real_escape_string($_POST['doctor_name']) : '';
+    $appointment_date = isset($_POST['appointment_date']) ? $conn-&gt;real_escape_string($_POST['appointment_date']) : '';
+    $appointment_time = isset($_POST['appointment_time']) ? $conn-&gt;real_escape_string($_POST['appointment_time']) : '';
+    $reason = isset($_POST['reason']) ? $conn-&gt;real_escape_string($_POST['reason']) : '';
+
+    if (empty($doctor_name) || empty($appointment_date) || empty($appointment_time)) {
+        die("Error: Please select a doctor, date, and time.");
+    }
+
+    
+    $today = date("Y-m-d");
+    if ($appointment_date &lt; $today) {
+        die("Error: Appointment date cannot be in the past.");
+    }
+
+    
+    $check_sql = "SELECT id FROM appointments 
+                  WHERE doctor_name = '$doctor_name' 
+                  AND appointment_date = '$appointment_date' 
+                  AND appointment_time = '$appointment_time' 
+                  AND status != 'cancelled'";
+    $check_res = $conn-&gt;query($check_sql);
+
+    if ($check_res &amp;&amp; $check_res-&gt;num_rows &gt; 0) {
+        die("&lt;div style='text-align:center; margin-top:50px; font-family:Open Sans, sans-serif;'&gt;
+                &lt;h2 style='color:red;'&gt;Booking Conflict&lt;/h2&gt;
+                &lt;p&gt;This date and time ($appointment_date at " . date("h:i A", strtotime($appointment_time)) . ") for $doctor_name has been already booked. &lt;br&gt;Please change the date or time.&lt;/p&gt;
+                &lt;a href='book_appointment.php' style='text-decoration:none; color:blue;'&gt;Go Back&lt;/a&gt;
+             &lt;/div&gt;");
+    }
+
+    
+    
+    $check_user = $conn-&gt;query("SELECT id FROM users WHERE email='$email'");
+
+    if ($check_user-&gt;num_rows &gt; 0) {
+        
+        $user_row = $check_user-&gt;fetch_assoc();
+        $patient_id = $user_row['id'];
+    }
+    else {
+        
+        
+        $password = password_hash($phone, PASSWORD_DEFAULT);
+        $insert_user = "INSERT INTO users (name, email, password, phone, age, gender, role) 
+                        VALUES ('$name', '$email', '$password', '$phone', '$age', '$gender', 'Patient')";
+
+        if ($conn-&gt;query($insert_user) === TRUE) {
+            $patient_id = $conn-&gt;insert_id;
+        }
+        else {
+            die("Error creating patient record: " . $conn-&gt;error);
+        }
+    }
+
+    
+    $sql = "INSERT INTO appointments (patient_id, doctor_name, appointment_date, appointment_time, reason) 
+            VALUES ('$patient_id', '$doctor_name', '$appointment_date', '$appointment_time', '$reason')";
+
+    if ($conn-&gt;query($sql) === TRUE) {
+        echo "
+        &lt;html&gt;
+        &lt;head&gt;
+            &lt;title&gt;Appointment Confirmed&lt;/title&gt;
+            &lt;meta charset='UTF-8'&gt;
+            &lt;title&gt;Appointment Confirmation&lt;/title&gt;
+            &lt;link rel='stylesheet' href='css/style.css?v=1.6'&gt;
+            &lt;link href='https:
+        &lt;/head&gt;
+        &lt;body&gt;
+            &lt;div class='top-bar'&gt;
+                &lt;div class='contact-info'&gt;
+                    &lt;span&gt;Appointment Confirmation - KACES HOSPITAL&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class='top-links'&gt;
+
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;header&gt;
+                &lt;div class='logo-wrapper'&gt;
+                    &lt;a href='index.html' class='logo-container'&gt;
+                        &lt;img src='images/kaces_logo.svg?v=1.6' alt='KACES Logo' class='logo'&gt;
+                    &lt;/a&gt;
+                    &lt;div class='tagline'&gt;&lt;span class='blue'&gt;Care&lt;/span&gt; &lt;span class='black'&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/header&gt;
+            &lt;section style='text-align: center;'&gt;
+                &lt;h2&gt;Appointment Booked Successfully!&lt;/h2&gt;
+                &lt;p&gt;Your appointment request has been sent to Dr. $doctor_name.&lt;/p&gt;
+                &lt;p&gt;You will receive an email confirmation once approved.&lt;/p&gt;
+                &lt;br&gt;
+
+            &lt;/section&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;";
+    }
+    else {
+        echo "Error: " . $sql . "&lt;br&gt;" . $conn-&gt;error;
+    }
+}
+$conn-&gt;close();
+?&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_book_appointment_php">C:\xampp\htdocs\hospital_system\book_appointment.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Book Appointment - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+
+    &lt;script src="js/script.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;EMERGENCY: +91 824 222 5533&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+    
+    &lt;section&gt;
+        &lt;div&gt;
+        &lt;/div&gt;
+
+        &lt;form action="appointment.php" method="POST" onsubmit="return checkAppointment()"&gt;
+            &lt;h3&gt;Patient Details&lt;/h3&gt;
+            &lt;input type="text" name="name" placeholder="Full Name" required&gt;&lt;br&gt;&lt;br&gt;
+            &lt;input type="email" name="email" placeholder="Email Address" required&gt;&lt;br&gt;&lt;br&gt;
+            &lt;input type="text" name="phone" placeholder="Phone Number" required pattern="\d{10,15}"&gt;&lt;br&gt;&lt;br&gt;
+            &lt;input type="number" name="age" placeholder="Age" required&gt;&lt;br&gt;&lt;br&gt;
+            &lt;select name="gender" required&gt;
+                &lt;option value=""&gt;-- Select Gender --&lt;/option&gt;
+                &lt;option value="Male"&gt;Male&lt;/option&gt;
+                &lt;option value="Female"&gt;Female&lt;/option&gt;
+            &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+            
+            &lt;h3&gt;Appointment Details&lt;/h3&gt;
+            &lt;?php
+$preselected_doctor = isset($_GET['doctor']) ? htmlspecialchars($_GET['doctor']) : '';
+?&gt;
+            &lt;label&gt;Select Doctor:&lt;/label&gt;
+            &lt;div&gt;
+                &lt;select name="doctor_name" required &lt;?php echo !empty($preselected_doctor) ? 'disabled' : ''; ?&gt;&gt;
+                    &lt;option value=""&gt;-- Select Doctor --&lt;/option&gt;
+                    &lt;?php
+$sql = "SELECT name, department, availability FROM users WHERE role='Doctor'";
+$result = $conn-&gt;query($sql);
+if ($result-&gt;num_rows &gt; 0) {
+    while ($row = $result-&gt;fetch_assoc()) {
+        $doc_val = "Dr. " . $row['name'];
+        $is_available = $row['availability'] == 1;
+        $selected = ($doc_val === $preselected_doctor) ? 'selected' : '';
+        $disabled = !$is_available ? 'disabled' : '';
+        $display_name = $doc_val . " (" . $row['department'] . ")" . (!$is_available ? " - Not Available" : "");
+        echo "&lt;option value='$doc_val' $selected $disabled&gt;$display_name&lt;/option&gt;";
+    }
+}
+?&gt;
+                &lt;/select&gt;
+                &lt;?php if (!empty($preselected_doctor)): ?&gt;
+                    &lt;input type="hidden" name="doctor_name" value="&lt;?php echo $preselected_doctor; ?&gt;"&gt;
+                    &lt;a href="find_doctor.php"&gt;Change Doctor&lt;/a&gt;
+                &lt;?php endif; ?&gt;
+            &lt;/div&gt;
+
+            &lt;label&gt;Appointment Date:&lt;/label&gt;
+            &lt;input type="date" name="appointment_date" id="appDate" required&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label&gt;Appointment Time:&lt;/label&gt;
+            &lt;select name="appointment_time" required&gt;
+                &lt;option value=""&gt;-- Select Time Slot --&lt;/option&gt;
+                &lt;option value="09:00:00"&gt;09:00 AM&lt;/option&gt;
+                &lt;option value="09:30:00"&gt;09:30 AM&lt;/option&gt;
+                &lt;option value="10:00:00"&gt;10:00 AM&lt;/option&gt;
+                &lt;option value="10:30:00"&gt;10:30 AM&lt;/option&gt;
+                &lt;option value="11:00:00"&gt;11:00 AM&lt;/option&gt;
+                &lt;option value="11:30:00"&gt;11:30 AM&lt;/option&gt;
+                &lt;option value="12:00:00"&gt;12:00 PM&lt;/option&gt;
+                &lt;option value="12:30:00"&gt;12:30 PM&lt;/option&gt;
+                &lt;option value="14:00:00"&gt;02:00 PM&lt;/option&gt;
+                &lt;option value="14:30:00"&gt;02:30 PM&lt;/option&gt;
+                &lt;option value="15:00:00"&gt;03:00 PM&lt;/option&gt;
+                &lt;option value="15:30:00"&gt;03:30 PM&lt;/option&gt;
+                &lt;option value="16:00:00"&gt;04:00 PM&lt;/option&gt;
+                &lt;option value="16:30:00"&gt;04:30 PM&lt;/option&gt;
+            &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label&gt;Reason for Appointment:&lt;/label&gt;
+            &lt;textarea name="reason" placeholder="Briefly describe your symptoms or reason for visit" required&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;button type="submit"&gt;Book Appointment&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;script&gt;
+        function checkAppointment() {
+            let email = document.getElementsByName("email")[0].value;
+            let phone = document.getElementsByName("phone")[0].value;
+            let date = document.getElementById("appDate").value;
+
+            
+            if (!validateEmail(email)) {
+                alert("Invalid Email! Use @gmail.com");
+                return false;
+            }
+
+            
+            if (!validatePhone(phone)) {
+                alert("Invalid Phone Number! Enter 10-15 digits");
+                return false;
+            }
+            
+            
+            if (!validateDate(date)) {
+                alert("Invalid Date! Please select today or a future date.");
+                return false;
+            }
+            return true;
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_db_connect_php">C:\xampp\htdocs\hospital_system\db_connect.php</div>
+    <pre>&lt;?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db_name = "hospital_db";
+
+$conn = new mysqli($host, $user, $pass, $db_name);
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+?&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_doctor_dashboard_php">C:\xampp\htdocs\hospital_system\doctor_dashboard.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+include 'send_mail_helper.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Doctor') {
+    header("Location: login.html");
+    exit();
+}
+
+
+$doctor_id = $_SESSION['user_id'];
+$doctor_sql = "SELECT * FROM users WHERE id='$doctor_id'";
+$doctor_result = $conn-&gt;query($doctor_sql);
+$doctor_data = $doctor_result-&gt;fetch_assoc();
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (isset($_POST['prescription'])) {
+        $appoint_id = $_POST['appoint_id'];
+        $prescription = $_POST['prescription'];
+        $conn-&gt;query("UPDATE appointments SET prescription='$prescription', status='Completed' WHERE id=$appoint_id");
+        echo "&lt;script&gt;alert('Prescription Updated!'); window.location.href='doctor_dashboard.php';&lt;/script&gt;";
+    }
+
+    if (isset($_POST['confirm_appoint'])) {
+        $appoint_id = $_POST['appoint_id'];
+        $prescription = $_POST['prescription'] ?? '';
+
+        
+        $conn-&gt;query("UPDATE appointments SET status='Approved', prescription='$prescription' WHERE id=$appoint_id");
+
+        
+        $appt = $conn-&gt;query("SELECT * FROM appointments WHERE id=$appoint_id")-&gt;fetch_assoc();
+        sendAppointmentEmail($appt['patient_id'], $appt['doctor_name'], $appt['appointment_date'], 'Approved', $prescription);
+
+        echo "&lt;script&gt;alert('Appointment Confirmed &amp; Email Sent with Prescription!'); window.location.href='doctor_dashboard.php';&lt;/script&gt;";
+    }
+
+    if (isset($_POST['reject_appoint'])) {
+        $appoint_id = $_POST['appoint_id'];
+        $prescription = $_POST['prescription'] ?? '';
+
+        
+        $conn-&gt;query("UPDATE appointments SET status='Rejected', prescription='$prescription' WHERE id=$appoint_id");
+
+        
+        $appt = $conn-&gt;query("SELECT * FROM appointments WHERE id=$appoint_id")-&gt;fetch_assoc();
+        sendAppointmentEmail($appt['patient_id'], $appt['doctor_name'], $appt['appointment_date'], 'Rejected', $prescription);
+
+        echo "&lt;script&gt;alert('Appointment Rejected &amp; Patient Notified!'); window.location.href='doctor_dashboard.php';&lt;/script&gt;";
+    }
+
+    if (isset($_POST['toggle_availability'])) {
+        $new_status = $_POST['status'];
+        $conn-&gt;query("UPDATE users SET availability=$new_status WHERE id=$doctor_id");
+        header("Location: doctor_dashboard.php");
+        exit();
+    }
+}
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Doctor Dashboard - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;Doctor Portal - KACES HOSPITAL&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h1&gt;Doctor Dashboard&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="doctor_dashboard.php" class="active"&gt;Dashboard&lt;/a&gt;
+            &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;div class="container"&gt;
+        &lt;!-- Doctor Profile Section --&gt;
+        &lt;div style="display: flex; align-items: center; gap: 20px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow-sm); margin: 30px 0;"&gt;
+            &lt;div style="flex-shrink: 0;"&gt;
+                &lt;?php if (!empty($doctor_data['photo'])): ?&gt;
+                    &lt;img src="&lt;?php echo $doctor_data['photo']; ?&gt;" alt="Doctor Photo" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-maroon);"&gt;
+                &lt;?php
+else: ?&gt;
+                    &lt;img src="https:
+                &lt;?php
+endif; ?&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;h2 style="margin: 0; color: var(--secondary-navy); text-align: left; padding-bottom: 5px;"&gt;Dr. &lt;?php echo $doctor_data['name']; ?&gt;&lt;/h2&gt;
+                &lt;p style="margin: 5px 0; color: var(--text-dark);"&gt;&lt;strong&gt;Specialization:&lt;/strong&gt; &lt;?php echo $doctor_data['department']; ?&gt;&lt;/p&gt;
+                &lt;div style="display: flex; align-items: center; gap: 20px; font-size: 0.9rem; color: var(--text-muted); margin-top: 10px;"&gt;
+                    &lt;span&gt;&lt;strong&gt;Email:&lt;/strong&gt; &lt;?php echo $doctor_data['email']; ?&gt;&lt;/span&gt;
+                    &lt;span&gt;&lt;strong&gt;Role:&lt;/strong&gt; Specialist Resident&lt;/span&gt;
+                    
+                    &lt;!-- Availability Toggle --&gt;
+                    &lt;div style="margin-left: auto; display: flex; align-items: center; gap: 10px; background: 
+                        &lt;span style="font-weight: bold; color: &lt;?php echo $doctor_data['availability'] ? '
+                            â—  &lt;?php echo $doctor_data['availability'] ? 'Available' : 'Not Available'; ?&gt;
+                        &lt;/span&gt;
+                        &lt;form method="POST" style="margin: 0; padding: 0; box-shadow: none; background: transparent;"&gt;
+                            &lt;input type="hidden" name="status" value="&lt;?php echo $doctor_data['availability'] ? '0' : '1'; ?&gt;"&gt;
+                            &lt;button type="submit" name="toggle_availability" class="button-link" style="padding: 5px 12px; font-size: 0.75rem; margin: 0; text-transform: none; background: var(--secondary-navy);"&gt;
+                                Set as &lt;?php echo $doctor_data['availability'] ? 'Unavailable' : 'Available'; ?&gt;
+                            &lt;/button&gt;
+                        &lt;/form&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;section class="dashboard-card" style="padding: 0;"&gt;
+            &lt;h3 style="color: var(--secondary-navy); margin-bottom: 20px;"&gt;My Appointments&lt;/h3&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;Sl. No.&lt;/th&gt;
+                        &lt;th&gt;Date&lt;/th&gt;
+                        &lt;th&gt;Time&lt;/th&gt;
+                        &lt;th&gt;Patient Name&lt;/th&gt;
+                        &lt;th&gt;Reason&lt;/th&gt;
+                        &lt;th&gt;Prescription/Message&lt;/th&gt;
+                        &lt;th&gt;Action&lt;/th&gt;
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;?php
+$clean_name = $doctor_data['name'];
+$sql = "SELECT appointments.*, users.name as patient_name 
+        FROM appointments 
+        JOIN users ON appointments.patient_id = users.id 
+        WHERE doctor_name LIKE '%$clean_name%' 
+        ORDER BY appointment_date DESC";
+$result = $conn-&gt;query($sql);
+$sno = 1;
+
+if ($result-&gt;num_rows &gt; 0) {
+    while ($row = $result-&gt;fetch_assoc()) {
+        $status_color = ($row['status'] == 'Approved' ? 'green' : ($row['status'] == 'Rejected' ? '
+        echo "&lt;tr&gt;
+                                &lt;td&gt;{$sno}&lt;/td&gt;
+                                &lt;td&gt;{$row['appointment_date']}&lt;/td&gt;
+                                &lt;td&gt;" . date("h:i A", strtotime($row['appointment_time'])) . "&lt;/td&gt;
+                                &lt;td&gt;{$row['patient_name']}&lt;/td&gt;
+                                &lt;td&gt;{$row['reason']}&lt;/td&gt;
+                                &lt;td&gt;";
+
+        if ($row['status'] == 'Pending') {
+            
+            echo "&lt;form method='POST' style='box-shadow: none; padding: 0; margin: 0; background: transparent; max-width: none;'&gt;
+                                        &lt;input type='hidden' name='appoint_id' value='{$row['id']}'&gt;
+                                        &lt;textarea name='prescription' placeholder='Enter medical instructions or message for the patient...' style='margin-bottom: 0; padding: 8px; font-size: 0.9rem; min-height: 50px; height: 50px; width: 100%;'&gt;{$row['prescription']}&lt;/textarea&gt;";
+        }
+        else {
+            
+            echo !empty($row['prescription']) ? "&lt;div style='font-size: 0.9rem; color: var(--text-dark); background: 
+        }
+
+        echo "&lt;/td&gt;
+                                &lt;td&gt;
+                                    &lt;div style='display: flex; flex-direction: column; gap: 5px; align-items: center;'&gt;
+                                        &lt;span style='font-size: 0.85rem; font-weight: bold; color: $status_color;'&gt;{$row['status']}&lt;/span&gt;";
+
+        if ($row['status'] == 'Pending') {
+            echo "&lt;div style='display: flex; gap: 8px;'&gt;
+                                            &lt;button type='submit' name='confirm_appoint' class='button-link' style='padding: 5px 15px; font-size: 0.8rem; margin: 0;'&gt;Confirm&lt;/button&gt;
+                                            &lt;button type='submit' name='reject_appoint' class='button-link' style='padding: 5px 15px; font-size: 0.8rem; margin: 0; background: 
+                                          &lt;/div&gt;
+                                      &lt;/form&gt;";
+        }
+        echo "&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;";
+        $sno++;
+    }
+}
+else {
+    echo "&lt;tr&gt;&lt;td colspan='6' style='text-align: center;'&gt;No appointments found.&lt;/td&gt;&lt;/tr&gt;";
+}
+?&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_find_doctor_php">C:\xampp\htdocs\hospital_system\find_doctor.php</div>
+    <pre>&lt;?php
+include 'db_connect.php';
+
+$search = isset($_GET['search']) ? $_GET['search'] : '';
+
+$sql = "SELECT * FROM users WHERE role='Doctor'";
+if (!empty($search)) {
+    $sql .= " AND (name LIKE '%$search%' OR department LIKE '%$search%')";
+}
+$result = $conn-&gt;query($sql);
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Find a Doctor - KACES HOSPITAL&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Find a Doctor - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;EMERGENCY: +91 824 222 5533&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class="container"&gt;
+        &lt;h2&gt;Find a Doctor&lt;/h2&gt;
+        &lt;h3 style="text-align: center; color: var(--primary-maroon); margin-top: -30px; margin-bottom: 20px; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px;"&gt;Available Doctors&lt;/h3&gt;
+        &lt;p style="text-align: center;"&gt;Browse our team of specialists&lt;/p&gt;
+
+        &lt;div class="search-container"&gt;
+            &lt;form method="GET"&gt;
+                &lt;input type="text" name="search" placeholder="Search by name or specialty..." value="&lt;?php echo htmlspecialchars($search); ?&gt;"&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+
+        &lt;div class="doctor-grid"&gt;
+            &lt;?php
+if ($result-&gt;num_rows &gt; 0) {
+    while ($row = $result-&gt;fetch_assoc()) {
+        $photo = !empty($row['photo']) ? $row['photo'] : 'https:
+        $is_available = $row['availability'] == 1;
+
+        echo "&lt;div class='doctor-card'&gt;
+                            &lt;img src='{$photo}' alt='{$row['name']}'&gt;
+                            &lt;div class='doctor-card-content'&gt;
+                                &lt;div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;'&gt;
+                                    &lt;h4 style='margin: 0;'&gt;Dr. {$row['name']}&lt;/h4&gt;
+                                    &lt;span style='font-size: 0.7rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; background: " . ($is_available ? "
+                                        " . ($is_available ? "Available" : "Not Available") . "
+                                    &lt;/span&gt;
+                                &lt;/div&gt;
+                                &lt;p class='designation'&gt;{$row['department']}&lt;/p&gt;";
+
+        if ($is_available) {
+            echo "&lt;a href='book_appointment.php?doctor=" . urlencode("Dr. " . $row['name']) . "' class='btn-book'&gt;Book Appointment&lt;/a&gt;";
+        }
+        else {
+            echo "&lt;button class='btn-book' style='background-color: 
+        }
+
+        echo "&lt;/div&gt;
+              &lt;/div&gt;";
+    }
+}
+else {
+    echo "&lt;p style='grid-column: 1/-1; text-align: center; padding: 40px; color: 
+}
+?&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-content"&gt;
+            &lt;div class="footer-col"&gt;
+                &lt;h4&gt;KACES Hospital&lt;/h4&gt;
+                &lt;p&gt;Leading the way in medical excellence and compassionate patient care since 1990.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="footer-col"&gt;
+                &lt;h4&gt;Quick Links&lt;/h4&gt;
+                &lt;ul&gt;
+
+                    &lt;li&gt;&lt;a href="find_doctor.php" style="color: 
+                    &lt;li&gt;&lt;a href="book_appointment.php" style="color: 
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div class="footer-col"&gt;
+                &lt;h4&gt;Contact Us&lt;/h4&gt;
+                &lt;p&gt;NH-66, Kuntikan,&lt;br&gt;Mangaluru, Karnataka - 575004&lt;/p&gt;
+                &lt;p&gt;Phone: +91 824 222 5533&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_hospital_db_sql">C:\xampp\htdocs\hospital_system\hospital_db.sql</div>
+    <pre>
+
+
+
+
+
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+
+
+
+
+
+DROP TABLE IF EXISTS `appointments`;
+;
+;
+CREATE TABLE `appointments` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `patient_id` int(11) NOT NULL,
+  `doctor_name` varchar(100) NOT NULL,
+  `appointment_date` date NOT NULL,
+  `reason` text NOT NULL,
+  `prescription` text DEFAULT NULL,
+  `status` varchar(20) DEFAULT 'Pending',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `patient_id` (`patient_id`),
+  CONSTRAINT `appointments_ibfk_1` FOREIGN KEY (`patient_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+;
+
+
+
+
+
+LOCK TABLES `appointments` WRITE;
+;
+;
+UNLOCK TABLES;
+
+
+
+
+
+DROP TABLE IF EXISTS `users`;
+;
+;
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `age` int(11) NOT NULL,
+  `gender` varchar(10) NOT NULL,
+  `phone` varchar(15) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('Admin','Doctor','Patient') NOT NULL DEFAULT 'Patient',
+  `department` varchar(100) DEFAULT NULL,
+  `photo` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `phone` (`phone`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+;
+
+
+
+
+
+LOCK TABLES `users` WRITE;
+;
+INSERT INTO `users` VALUES (1,'kailas nadh',21,'Male','9587458456','kailas2323@gmail.com','$2y$10$DvibdoZhDTZQC8xM3AxNAetHq.GwDu2/06DHEjkuw7ik4usx/IYXu','Admin','','uploads/technology-concept-vector-illustration-featuring-consulting-design-flat-style-elements_1226483-4088.avif','2026-02-12 06:54:20'),(2,'sebatian jose',35,'Male','9587458556','batti2323@gmail.com','$2y$10$4gzXZJQvy.V.N/4to5CBAOWSpdaSsoXJVAHQGjAzBioa6rQuL8rMa','Doctor','Cardiology','','2026-02-12 07:11:35'),(4,'poosan',21,'Male','9554452123','joseph1pc32@gmail.com','$2y$10$U1saARXq2bbpA5m0tPIpae0Wz.MOcaO8MiQgrO9G7cn1eacqgYMfm','Patient','','','2026-02-12 08:57:56');
+;
+UNLOCK TABLES;
+;
+
+;
+;
+;
+;
+;
+;
+;
+
+
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_index_html">C:\xampp\htdocs\hospital_system\index.html</div>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;KACES HOSPITAL&lt;/title&gt;
+&lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;EMERGENCY: +91 824 222 5533&lt;/span&gt;
+            &lt;span&gt;EMAIL: &lt;a href="mailto:kaceshospital@gmail.com"
+                    style="color: white; text-decoration: underline;"&gt;kaceshospital@gmail.com&lt;/a&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;nav&gt;
+            &lt;a href="#about"&gt;About Us&lt;/a&gt;
+            &lt;a href="find_doctor.php"&gt;Find a Doctor&lt;/a&gt;
+            &lt;a href="book_appointment.php"&gt;Appointments&lt;/a&gt;
+            &lt;a href="staff_portal.php"
+                style="background-color: var(--secondary-navy); color: white; padding: 8px 16px; border-radius: 4px;"&gt;
+                Staff Portal&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;section class="hero"&gt;
+        &lt;h2&gt;Your Health, Our Priority&lt;/h2&gt;
+        &lt;p&gt;Expert Medical Care with Compassion. Manage your appointments online.&lt;/p&gt;
+        &lt;div class="hero-buttons"&gt;
+            &lt;a href="find_doctor.php" class="button-link secondary"&gt;Find a Doctor&lt;/a&gt;
+            &lt;a href="book_appointment.php" class="button-link"&gt;Book Appointment Now&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+
+
+    &lt;section class="services"&gt;
+        &lt;div class="container"&gt;
+            &lt;h2&gt;Centers of Excellence&lt;/h2&gt;
+            &lt;ul class="services-grid"&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;General Physician (MBBS, MD)&lt;/h3&gt;
+                    &lt;p&gt;Comprehensive primary care and wellness management for all age groups.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;Cardiologist (DM Cardiology)&lt;/h3&gt;
+                    &lt;p&gt;Heart Specialist  Advanced cardiac care and heart rhythm management.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;Neurologist (DM Neurology)&lt;/h3&gt;
+                    &lt;p&gt;Brain &amp; Nerve Specialist  Expert care for complex neurological conditions.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;Orthopedic Surgeon (MS Orthopedics)&lt;/h3&gt;
+                    &lt;p&gt;Bone &amp; Joint Specialist  Specialized care for skeletal and injury recovery.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;Pediatrician (MD Pediatrics)&lt;/h3&gt;
+                    &lt;p&gt;Child Specialist  Dedicated healthcare for infants, children, and adolescents.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;Gynecologist &amp; Obstetrician (MS OBG)&lt;/h3&gt;
+                    &lt;p&gt;Women &amp; Pregnancy Specialist  Complete maternity and reproductive care.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;Dermatologist (MD Dermatology)&lt;/h3&gt;
+                    &lt;p&gt;Skin Specialist  Medical and cosmetic dermatology for healthy skin.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;ENT Specialist (MS ENT)&lt;/h3&gt;
+                    &lt;p&gt;Ear, Nose &amp; Throat  Specialized treatment for sensory and airway health.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;General Surgeon (MS General Surgery)&lt;/h3&gt;
+                    &lt;p&gt;Expert surgical interventions with a focus on minimally invasive techniques.&lt;/p&gt;
+                &lt;/li&gt;
+                &lt;li&gt;
+                    &lt;h3&gt;Psychiatrist (MD Psychiatry)&lt;/h3&gt;
+                    &lt;p&gt;Mental Health Specialist  Compassionate care for emotional and cognitive well-being.&lt;/p&gt;
+                &lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="about" class="about-section"&gt;
+        &lt;div class="container"&gt;
+            &lt;h2&gt;About Us&lt;/h2&gt;
+            &lt;div class="about-content" style="max-width: 900px; margin: 0 auto; text-align: center;"&gt;
+                &lt;p class="intro"&gt;Welcome to KACES HOSPITAL.&lt;/p&gt;
+                &lt;div class="about-text"&gt;
+                    &lt;p style="margin-bottom: 20px;"&gt;KACES Hospital is committed to providing efficient and
+                        technology-driven healthcare management services through our Online Hospital Management System.
+                        Our platform is designed to simplify hospital operations and enhance patient experience by
+                        offering a smooth and user-friendly digital interface.&lt;/p&gt;
+                    &lt;p style="margin-bottom: 20px;"&gt;At KACES Hospital, patients can easily register, log in securely,
+                        and book appointments with specialized doctors without unnecessary delays. Our system ensures
+                        proper management of patient records, doctor details, and appointment scheduling in an organized
+                        and secure manner.&lt;/p&gt;
+                    &lt;p&gt;We focus on reducing manual paperwork and improving workflow efficiency within the hospital. By
+                        integrating modern web technologies, KACES Hospital aims to provide a reliable and accessible
+                        healthcare management solution.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-content"&gt;
+            &lt;div class="footer-col"&gt;
+                &lt;h4&gt;KACES Hospital&lt;/h4&gt;
+                &lt;p&gt;Leading the way in medical excellence and compassionate patient care since 1990.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="footer-col"&gt;
+                &lt;h4&gt;Quick Links&lt;/h4&gt;
+                &lt;ul&gt;
+
+                    &lt;li&gt;&lt;a href="find_doctor.php"&gt;Find a Doctor&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="book_appointment.php"&gt;Book Appointment&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div class="footer-col"&gt;
+                &lt;h4&gt;Contact Us&lt;/h4&gt;
+                &lt;p&gt;NH-66, Karsaragod,&lt;br&gt;Karsaragod, Kerala - 671121&lt;/p&gt;
+                &lt;p&gt;Phone: +91 824 222 5533&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_login_html">C:\xampp\htdocs\hospital_system\login.html</div>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;Login&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Login - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;EMERGENCY: +91 824 222 5533&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;h2&gt;Staff Login&lt;/h2&gt;
+
+    &lt;form action="login.php" method="POST"&gt;
+        &lt;label&gt;Email:&lt;/label&gt;
+        &lt;input type="email" name="email" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Password:&lt;/label&gt;
+        &lt;input type="password" name="password" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Select Role:&lt;/label&gt;
+        &lt;select name="role" required&gt;
+            &lt;option value=""&gt;-- Select Role --&lt;/option&gt;
+            &lt;option value="Admin"&gt;Admin&lt;/option&gt;
+            &lt;option value="Doctor"&gt;Doctor&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+
+
+        &lt;button type="submit"&gt;Login&lt;/button&gt;
+    &lt;/form&gt;
+
+
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_login_php">C:\xampp\htdocs\hospital_system\login.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    $sql = "SELECT * FROM users WHERE email='$email'";
+    $result = $conn-&gt;query($sql);
+
+    if ($result-&gt;num_rows &gt; 0) {
+        $row = $result-&gt;fetch_assoc();
+
+        
+        if (password_verify($password, $row['password'])) {
+
+            
+            $selected_role = $_POST['role'];
+            $db_role = $row['role'];
+
+            if ($selected_role != $db_role) {
+                echo "&lt;script&gt;alert('Error: Incorrect Role selected! You are registered as $db_role.'); window.location.href='login.html';&lt;/script&gt;";
+                exit();
+            }
+
+            
+            $_SESSION['user_id'] = $row['id'];
+            $_SESSION['name'] = $row['name'];
+            $_SESSION['email'] = $row['email'];
+            $_SESSION['role'] = $row['role'];
+
+            if ($row['role'] == "Admin") {
+                header("Location: admin_dashboard.php");
+            }
+            elseif ($row['role'] == "Doctor") {
+                header("Location: doctor_dashboard.php");
+            }
+            else {
+                header("Location: patient_dashboard.php");
+            }
+            exit();
+        }
+        else {
+            echo "&lt;script&gt;alert('Invalid Password!'); window.location.href='login.html';&lt;/script&gt;";
+        }
+    }
+    else {
+        echo "&lt;script&gt;alert('Error: No user found with this email!'); window.location.href='login.html';&lt;/script&gt;";
+    }
+}
+$conn-&gt;close();
+?&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_login_staff_php">C:\xampp\htdocs\hospital_system\login_staff.php</div>
+    <pre>&lt;?php
+session_start();
+
+if (!isset($_SESSION['portal_authenticated']) || $_SESSION['portal_authenticated'] !== true) {
+    header("Location: staff_portal.php");
+    exit();
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;Login&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Login - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;EMERGENCY: +91 824 222 5533&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;h2&gt;Staff Login&lt;/h2&gt;
+
+    &lt;form action="login.php" method="POST"&gt;
+        &lt;label&gt;Email:&lt;/label&gt;
+        &lt;input type="email" name="email" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Password:&lt;/label&gt;
+        &lt;input type="password" name="password" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Select Role:&lt;/label&gt;
+        &lt;select name="role" required&gt;
+            &lt;option value=""&gt;-- Select Role --&lt;/option&gt;
+            &lt;option value="Admin"&gt;Admin&lt;/option&gt;
+            &lt;option value="Doctor"&gt;Doctor&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+
+
+        &lt;button type="submit"&gt;Login&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;div style="text-align:center; margin-top:20px;"&gt;
+        &lt;a href="staff_portal.php" style="color:
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_logout_php">C:\xampp\htdocs\hospital_system\logout.php</div>
+    <pre>&lt;?php
+session_start();
+session_destroy();
+header("Location: login.html");
+exit();
+?&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_patient_dashboard_php">C:\xampp\htdocs\hospital_system\patient_dashboard.php</div>
+    <pre>&lt;?php
+session_start();
+include 'db_connect.php';
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Patient') {
+    header("Location: login.html");
+    exit();
+}
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Patient Dashboard - KACES HOSPITAL&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Patient Dashboard - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;Patient Portal - KACES HOSPITAL&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h1&gt;Patient Dashboard&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="logout.php"&gt;Logout&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    Welcome, &lt;?php echo $_SESSION['name']; ?&gt;
+    &lt;a href="logout.php"&gt;Logout&lt;/a&gt; | &lt;a href="book_appointment.php"&gt;Book New Appointment&lt;/a&gt;
+
+    &lt;h3&gt;My Appointments&lt;/h3&gt;
+    &lt;table border="1"&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Doctor&lt;/th&gt;
+            &lt;th&gt;Date&lt;/th&gt;
+            &lt;th&gt;Time&lt;/th&gt;
+            &lt;th&gt;Reason&lt;/th&gt;
+            &lt;th&gt;Prescription&lt;/th&gt;
+            &lt;th&gt;Status&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;?php
+$patient_id = $_SESSION['user_id'];
+$result = $conn-&gt;query("SELECT * FROM appointments WHERE patient_id='$patient_id'");
+
+while ($row = $result-&gt;fetch_assoc()) {
+    echo "&lt;tr&gt;
+                &lt;td&gt;{$row['doctor_name']}&lt;/td&gt;
+                &lt;td&gt;{$row['appointment_date']}&lt;/td&gt;
+                &lt;td&gt;" . date("h:i A", strtotime($row['appointment_time'])) . "&lt;/td&gt;
+                &lt;td&gt;{$row['reason']}&lt;/td&gt;
+                &lt;td&gt;{$row['prescription']}&lt;/td&gt;
+                &lt;td&gt;{$row['status']}&lt;/td&gt;
+            &lt;/tr&gt;";
+}
+?&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_register_html">C:\xampp\htdocs\hospital_system\register.html</div>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;Patient Registration&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Register - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet"&gt;
+
+    &lt;script src="js/script.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;EMERGENCY: +91 824 222 5533&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+
+            &lt;a href="login.html" style="color: white; text-decoration: none; margin-left: 20px;"&gt;Staff Login&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;nav&gt;
+            &lt;a href="login.html"&gt;Back to Login&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;h2&gt;Staff Registration&lt;/h2&gt;
+
+    &lt;form action="register.php" method="POST" enctype="multipart/form-data" onsubmit="return checkRegister()"&gt;
+
+        &lt;input type="text" name="name" id="name" placeholder="Full Name" required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="number" name="age" placeholder="Age" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Select Role:&lt;/label&gt;
+        &lt;select name="role" id="role" onchange="toggleDepartment()" required&gt;
+            &lt;option value=""&gt;-- Select Role --&lt;/option&gt;
+            &lt;option value="Admin"&gt;Admin&lt;/option&gt;
+            &lt;option value="Doctor"&gt;Doctor&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;div id="deptDiv" style="display:none;"&gt;
+            &lt;label&gt;Department / Specialization:&lt;/label&gt;
+            &lt;select name="department"&gt;
+                &lt;option value=""&gt;-- Select Specialization --&lt;/option&gt;
+                &lt;option value="General Physician (MBBS, MD)"&gt;General Physician (MBBS, MD)&lt;/option&gt;
+                &lt;option value="Cardiologist (DM Cardiology) - Heart Specialist"&gt;Cardiologist (DM Cardiology) - Heart
+                    Specialist&lt;/option&gt;
+                &lt;option value="Neurologist (DM Neurology) - Brain &amp; Nerve Specialist"&gt;Neurologist (DM Neurology) - Brain
+                    &amp; Nerve Specialist&lt;/option&gt;
+                &lt;option value="Orthopedic Surgeon (MS Orthopedics) - Bone &amp; Joint Specialist"&gt;Orthopedic Surgeon (MS
+                    Orthopedics) - Bone &amp; Joint Specialist&lt;/option&gt;
+                &lt;option value="Pediatrician (MD Pediatrics) - Child Specialist"&gt;Pediatrician (MD Pediatrics) - Child
+                    Specialist&lt;/option&gt;
+                &lt;option value="Gynecologist &amp; Obstetrician (MS OBG) - Women &amp; Pregnancy Specialist"&gt;Gynecologist &amp;
+                    Obstetrician (MS OBG) - Women &amp; Pregnancy Specialist&lt;/option&gt;
+                &lt;option value="Dermatologist (MD Dermatology) - Skin Specialist"&gt;Dermatologist (MD Dermatology) - Skin
+                    Specialist&lt;/option&gt;
+                &lt;option value="ENT Specialist (MS ENT) - Ear, Nose &amp; Throat"&gt;ENT Specialist (MS ENT) - Ear, Nose &amp;
+                    Throat&lt;/option&gt;
+                &lt;option value="General Surgeon (MS General Surgery)"&gt;General Surgeon (MS General Surgery)&lt;/option&gt;
+                &lt;option value="Psychiatrist (MD Psychiatry) - Mental Health Specialist"&gt;Psychiatrist (MD Psychiatry) -
+                    Mental Health Specialist&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;&lt;br&gt;
+
+        &lt;label&gt;Gender:&lt;/label&gt;
+        &lt;select name="gender" required&gt;
+            &lt;option value="Male"&gt;Male&lt;/option&gt;
+            &lt;option value="Female"&gt;Female&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+
+        &lt;label&gt;Profile Photo:&lt;/label&gt;
+        &lt;input type="file" name="photo" accept="image/*"&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;input type="text" name="phone" id="phone" placeholder="Phone Number (10 digits)" maxlength="10"
+            required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="email" name="email" id="email" placeholder="Email" required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="password" name="password" placeholder="Password" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;button type="submit"&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+
+
+
+    &lt;script&gt;
+        function toggleDepartment() {
+            var role = document.getElementById("role").value;
+            var deptDiv = document.getElementById("deptDiv");
+            if (role === "Doctor") {
+                deptDiv.style.display = "block";
+            } else {
+                deptDiv.style.display = "none";
+            }
+        }
+    &lt;/script&gt;
+
+    &lt;script&gt;
+        function checkRegister() {
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+
+            // Check Gmail
+            if (!validateEmail(email)) {
+                alert("Invalid Email! Use @gmail.com");
+                return false;
+            }
+
+            // Check phone
+            if (!validatePhone(phone)) {
+                alert("Invalid Phone Number! Enter 10 digits");
+                return false;
+            }
+
+            return true; // Form submission proceeds to PHP if validation passes
+        }
+    &lt;/script&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_register_php">C:\xampp\htdocs\hospital_system\register.php</div>
+    <pre>&lt;?php
+include 'db_connect.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $_POST['name'];
+    $age = $_POST['age'];
+    $gender = $_POST['gender'];
+    $phone = $_POST['phone'];
+    $email = $_POST['email'];
+    $role = $_POST['role'];
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+
+    
+    $department = isset($_POST['department']) ? $_POST['department'] : NULL;
+
+    
+    $photo = NULL;
+    if (isset($_FILES['photo']) &amp;&amp; $_FILES['photo']['error'] == 0) {
+        $target_dir = "uploads/";
+        if (!is_dir($target_dir)) {
+            mkdir($target_dir, 0777, true);
+        }
+        $target_file = $target_dir . basename($_FILES["photo"]["name"]);
+        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
+
+        
+        $check = getimagesize($_FILES["photo"]["tmp_name"]);
+        if ($check !== false) {
+            if (move_uploaded_file($_FILES["photo"]["tmp_name"], $target_file)) {
+                $photo = $target_file;
+            }
+            else {
+                echo "Sorry, there was an error uploading your file.";
+            }
+        }
+        else {
+            echo "File is not an image.";
+        }
+    }
+
+    
+    if (!preg_match("/^[a-zA-Z0-9._%+-]+@gmail\.com$/", $email)) {
+        die("Error: Only @gmail.com addresses are allowed.");
+    }
+
+    if (!preg_match("/^\d{10}$/", $phone)) {
+        die("Error: Phone number must be exactly 10 digits.");
+    }
+
+    
+    $checkQuery = "SELECT * FROM users WHERE email='$email' OR phone='$phone'";
+    $result = $conn-&gt;query($checkQuery);
+
+    if ($result-&gt;num_rows &gt; 0) {
+        $row = $result-&gt;fetch_assoc();
+        if ($row['email'] == $email) {
+            echo "&lt;script&gt;alert('ALREADY REGISTERED with this Email!'); window.location.href='register_staff.php';&lt;/script&gt;";
+        }
+        else {
+            echo "&lt;script&gt;alert('ALREADY REGISTERED with this Phone Number!'); window.location.href='register_staff.php';&lt;/script&gt;";
+        }
+    }
+    else {
+        $sql = "INSERT INTO users (name, age, gender, phone, email, password, role, department, photo) VALUES ('$name', '$age', '$gender', '$phone', '$email', '$password', '$role', '$department', '$photo')";
+
+        if ($conn-&gt;query($sql) === TRUE) {
+            echo "Registration Successful! &lt;a href='login_staff.php'&gt;Login here&lt;/a&gt;";
+        }
+        else {
+            echo "Error: " . $sql . "&lt;br&gt;" . $conn-&gt;error;
+        }
+    }
+}
+$conn-&gt;close();
+?&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_register_staff_php">C:\xampp\htdocs\hospital_system\register_staff.php</div>
+    <pre>&lt;?php
+session_start();
+
+if (!isset($_SESSION['portal_authenticated']) || $_SESSION['portal_authenticated'] !== true) {
+    header("Location: staff_portal.php");
+    exit();
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;Doctor Registration&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Doctor Registration - KACES HOSPITAL&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+
+    &lt;script src="js/script.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div class="top-bar"&gt;
+        &lt;div class="contact-info"&gt;
+            &lt;span&gt;EMERGENCY: +91 824 222 5533&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="top-links"&gt;
+            &lt;a href="login_staff.php" style="color: white; text-decoration: none; margin-left: 20px;"&gt;Staff Login&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header&gt;
+        &lt;div class="logo-wrapper"&gt;
+            &lt;a href="index.html" class="logo-container"&gt;
+                &lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;
+            &lt;/a&gt;
+            &lt;div class="tagline"&gt;&lt;span class="blue"&gt;Care&lt;/span&gt; &lt;span class="black"&gt;You Can Trust&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;nav&gt;
+            &lt;a href="login_staff.php"&gt;Back to Login&lt;/a&gt;
+            &lt;a href="staff_portal.php"&gt;â†  Staff Portal&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;h2&gt;Doctor Registration&lt;/h2&gt;
+
+    &lt;form action="register.php" method="POST" enctype="multipart/form-data" onsubmit="return checkRegister()"&gt;
+
+        &lt;input type="text" name="name" id="name" placeholder="Full Name" required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="number" name="age" placeholder="Age" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Select Role:&lt;/label&gt;
+        &lt;select name="role" id="role" onchange="toggleDepartment()" required&gt;
+            &lt;option value=""&gt;-- Select Role --&lt;/option&gt;
+            &lt;option value="Doctor" selected&gt;Doctor&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;div id="deptDiv" style="display:none;"&gt;
+            &lt;label&gt;Department / Specialization:&lt;/label&gt;
+            &lt;select name="department"&gt;
+                &lt;option value=""&gt;-- Select Specialization --&lt;/option&gt;
+                &lt;option value="General Physician (MBBS, MD)"&gt;General Physician (MBBS, MD)&lt;/option&gt;
+                &lt;option value="Cardiologist (DM Cardiology) - Heart Specialist"&gt;Cardiologist (DM Cardiology) - Heart Specialist&lt;/option&gt;
+                &lt;option value="Neurologist (DM Neurology) - Brain &amp; Nerve Specialist"&gt;Neurologist (DM Neurology) - Brain &amp; Nerve Specialist&lt;/option&gt;
+                &lt;option value="Orthopedic Surgeon (MS Orthopedics) - Bone &amp; Joint Specialist"&gt;Orthopedic Surgeon (MS Orthopedics) - Bone &amp; Joint Specialist&lt;/option&gt;
+                &lt;option value="Pediatrician (MD Pediatrics) - Child Specialist"&gt;Pediatrician (MD Pediatrics) - Child Specialist&lt;/option&gt;
+                &lt;option value="Gynecologist &amp; Obstetrician (MS OBG) - Women &amp; Pregnancy Specialist"&gt;Gynecologist &amp; Obstetrician (MS OBG) - Women &amp; Pregnancy Specialist&lt;/option&gt;
+                &lt;option value="Dermatologist (MD Dermatology) - Skin Specialist"&gt;Dermatologist (MD Dermatology) - Skin Specialist&lt;/option&gt;
+                &lt;option value="ENT Specialist (MS ENT) - Ear, Nose &amp; Throat"&gt;ENT Specialist (MS ENT) - Ear, Nose &amp; Throat&lt;/option&gt;
+                &lt;option value="General Surgeon (MS General Surgery)"&gt;General Surgeon (MS General Surgery)&lt;/option&gt;
+                &lt;option value="Psychiatrist (MD Psychiatry) - Mental Health Specialist"&gt;Psychiatrist (MD Psychiatry) - Mental Health Specialist&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;&lt;br&gt;
+
+        &lt;label&gt;Gender:&lt;/label&gt;
+        &lt;select name="gender" required&gt;
+            &lt;option value="Male"&gt;Male&lt;/option&gt;
+            &lt;option value="Female"&gt;Female&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+
+        &lt;label&gt;Profile Photo:&lt;/label&gt;
+        &lt;input type="file" name="photo" accept="image/*"&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;input type="text" name="phone" id="phone" placeholder="Phone Number (10 digits)" maxlength="10" required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="email" name="email" id="email" placeholder="Email" required&gt;&lt;br&gt;&lt;br&gt;
+        &lt;input type="password" name="password" placeholder="Password" required&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;button type="submit"&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+
+
+
+    &lt;script&gt;
+        function toggleDepartment() {
+            var role = document.getElementById("role").value;
+            var deptDiv = document.getElementById("deptDiv");
+            if (role === "Doctor") {
+                deptDiv.style.display = "block";
+            } else {
+                deptDiv.style.display = "none";
+            }
+        }
+    &lt;/script&gt;
+
+    &lt;script&gt;
+        function checkRegister() {
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+
+            
+            if (!validateEmail(email)) {
+                alert("Invalid Email! Use @gmail.com");
+                return false;
+            }
+
+            
+            if (!validatePhone(phone)) {
+                alert("Invalid Phone Number! Enter 10 digits");
+                return false;
+            }
+
+            return true; 
+        }
+    &lt;/script&gt;
+
+    &lt;footer&gt;
+        &lt;div class="footer-bottom"&gt;
+            &lt;p&gt;&amp;copy; 2026 KACES Hospital Management System. All Rights Reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_send_mail_helper_php">C:\xampp\htdocs\hospital_system\send_mail_helper.php</div>
+    <pre>&lt;?php
+
+
+function sendAppointmentEmail($patient_id, $doctor_name, $date, $status, $prescription = '')
+{
+    global $conn;
+
+    
+    $sql = "SELECT email, name FROM users WHERE id='$patient_id'";
+    $result = $conn-&gt;query($sql);
+
+    if ($result-&gt;num_rows &gt; 0) {
+        $user = $result-&gt;fetch_assoc();
+        $to = $user['email'];
+        $subject = "Appointment Update - KACES HOSPITAL";
+        $headers = "From: kaceshospital@gmail.com\r\n";
+        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+
+        $prescription_html = !empty($prescription) ? "&lt;div style='background: 
+
+        $message = "
+        &lt;html&gt;
+        &lt;head&gt;
+            &lt;title&gt;Appointment Update&lt;/title&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+            &lt;h2&gt;Hello, {$user['name']}&lt;/h2&gt;
+            &lt;p&gt;Your appointment with &lt;strong&gt;$doctor_name&lt;/strong&gt; on &lt;strong&gt;$date&lt;/strong&gt; has been updated.&lt;/p&gt;
+            &lt;h3&gt;Status: &lt;span style='color: " . ($status == 'Approved' ? 'green' : 'red') . ";'&gt;$status&lt;/span&gt;&lt;/h3&gt;
+            $prescription_html
+            &lt;p&gt;Thank you for choosing KACES HOSPITAL.&lt;/p&gt;
+            &lt;br&gt;
+            &lt;p&gt;Regards,&lt;br&gt;KACES Hospital Team&lt;/p&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;
+        ";
+
+        
+        
+        if (mail($to, $subject, $message, $headers)) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+    return false;
+}
+?&gt;
+</pre>    <div class="file-header" id="C:_xampp_htdocs_hospital_system_staff_portal_php">C:\xampp\htdocs\hospital_system\staff_portal.php</div>
+    <pre>&lt;?php
+session_start();
+$error = "";
+$authenticated = isset($_SESSION["portal_authenticated"]) &amp;&amp; $_SESSION["portal_authenticated"] === true;
+if (isset($_GET["logout"])) { session_destroy(); header("Location: index.html"); exit(); }
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    include "db_connect.php";
+    $email = trim($_POST["email"]); $password = trim($_POST["password"]);
+    $result = $conn-&gt;query("SELECT config_value FROM system_config WHERE config_key = 'gate_email' LIMIT 1");
+    $gate_email = ($result &amp;&amp; $row = $result-&gt;fetch_assoc()) ? $row["config_value"] : "";
+    $result2 = $conn-&gt;query("SELECT config_value FROM system_config WHERE config_key = 'gate_password' LIMIT 1");
+    $gate_hash = ($result2 &amp;&amp; $row2 = $result2-&gt;fetch_assoc()) ? $row2["config_value"] : "";
+    if ($email === $gate_email &amp;&amp; password_verify($password, $gate_hash)) { $_SESSION["portal_authenticated"] = true; $authenticated = true; } 
+    else { $error = "Invalid hospital credentials. Access denied."; }
+    $conn-&gt;close();
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Staff Portal - KACES HOSPITAL&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;link rel="stylesheet" href="css/style.css?v=1.6"&gt;
+    &lt;link href="https:
+    &lt;style&gt;
+        body { margin:0; font-family: "Open Sans", sans-serif; }
+        .portal-bg { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(135deg, 
+        .portal-topbar { padding: 15px 5%; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08); }
+        .portal-topbar img { height: 45px; background: rgba(255,255,255,0.9); padding: 5px; border-radius: 8px; }
+        .portal-topbar span { color: 
+        .portal-body { display: flex; align-items: center; justify-content: center; flex: 1; padding: 40px 20px; }
+        .portal-card { background: 
+        .portal-card .icon { font-size: 3rem; margin-bottom: 10px; }
+        .portal-card h2 { color: 
+        .portal-card h2::after { display: none; }
+        .portal-card .subtitle { color: 
+        .portal-card label { display: block; text-align: left; font-size: 0.8rem; font-weight: 700; color: 
+        .portal-card input[type=email], .portal-card input[type=password] { width: 100%; padding: 12px 14px; border: 2px solid 
+        .portal-card input:focus { outline: none; border-color: 
+        .portal-card button { width: 100%; padding: 14px; background: 
+        .portal-card button:hover { background: 
+        .error-msg { background: 
+        .back-link { display: inline-block; margin-top: 16px; color: 
+        .back-link:hover { color: 
+        .portal-btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+        .portal-btn { padding: 16px 28px; border-radius: 8px; font-size: 1rem; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.25s; display: inline-block; }
+        .portal-btn-blue { background: 
+        .portal-btn-blue:hover { background: 
+        .portal-btn-red { background: 
+        .portal-btn-red:hover { background: 
+        .portal-util { margin-top: 22px; }
+        .portal-util a { color: 
+        .portal-util a:hover { color: 
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;?php if ($authenticated): ?&gt;
+&lt;div class="portal-bg"&gt;
+    &lt;div class="portal-topbar"&gt;&lt;a href="index.html" class="logo-container"&gt;&lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;&lt;/a&gt;&lt;span&gt;Staff Portal - Access Granted&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="portal-body"&gt;&lt;div class="portal-card"&gt;&lt;div class="icon"&gt;&lt;/div&gt;&lt;h2&gt;Access Granted&lt;/h2&gt;&lt;p class="subtitle"&gt;You have been verified as authorized hospital staff.&lt;br&gt;Please select an option below.&lt;/p&gt;&lt;div class="portal-btn-group"&gt;&lt;a href="login_staff.php" class="portal-btn portal-btn-blue"&gt;Staff Login&lt;/a&gt;&lt;a href="register_staff.php" class="portal-btn portal-btn-red"&gt;Doctor Registration&lt;/a&gt;&lt;/div&gt;&lt;div class="portal-util"&gt;&lt;a href="?logout=1"&gt;Lock Portal&lt;/a&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;?php else: ?&gt;
+&lt;div class="portal-bg"&gt;
+    &lt;div class="portal-topbar"&gt;&lt;a href="index.html" class="logo-container"&gt;&lt;img src="images/kaces_logo.svg?v=1.6" alt="KACES Logo" class="logo"&gt;&lt;/a&gt;&lt;span&gt;Staff Portal&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="portal-body"&gt;&lt;div class="portal-card"&gt;&lt;div class="icon"&gt;&lt;/div&gt;&lt;h2&gt;Staff Portal&lt;/h2&gt;&lt;p class="subtitle"&gt;This area is restricted to authorized hospital personnel only. Enter the hospital credentials to proceed.&lt;/p&gt;&lt;?php if ($error): ?&gt;&lt;div class="error-msg"&gt;&lt;?= htmlspecialchars($error) ?&gt;&lt;/div&gt;&lt;?php endif; ?&gt;&lt;form method="POST"&gt;&lt;label&gt;Hospital Email&lt;/label&gt;&lt;input type="email" name="email" placeholder="enter with hospital mail ID" required&gt;&lt;label&gt;Portal Password&lt;/label&gt;&lt;input type="password" name="password" placeholder="Enter portal password" required&gt;&lt;button type="submit"&gt;Verify &amp;amp; Enter Portal&lt;/button&gt;&lt;/form&gt;&lt;a href="index.html" class="back-link"&gt;Back to Home&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;?php endif; ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></body></html>

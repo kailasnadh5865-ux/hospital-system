@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill-opacity="0.05">
+  <path d="M25 25 L75 75 M75 25 L25 75" stroke="#007bff" stroke-width="2" />
+  <circle cx="50" cy="50" r="20" stroke="#007bff" stroke-width="2" fill="none" />
+  <rect x="0" y="0" width="100" height="100" fill="white" />
+  <g opacity="0.05">
+      <path d="M10 50 L20 50 L25 35 L35 65 L40 50 L50 50" stroke="#0056b3" stroke-width="2" fill="none" transform="translate(20, 0)" />
+  </g>
+</svg>
